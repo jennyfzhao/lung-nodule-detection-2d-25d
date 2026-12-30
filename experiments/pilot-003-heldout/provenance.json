@@ -1,0 +1,13 @@
+{
+  "run_directory_name": "pilot_test",
+  "archived_files": [
+    "BoxPR_curve.svg",
+    "BoxF1_curve.svg",
+    "BoxP_curve.svg",
+    "BoxR_curve.svg",
+    "confusion_matrix.svg",
+    "confusion_matrix_normalized.svg"
+  ],
+  "local_checkpoint_hashes": {},
+  "note": "Weights, CT images and prediction overlays remain local."
+}

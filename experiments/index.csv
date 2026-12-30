@@ -1,0 +1,5 @@
+experiment_id,date,status,patients,train_patients,val_patients,test_patients,epochs,evaluation_partition,precision,recall,map50,map50_95,lesion_tp,lesion_fn,notes
+pilot-001,2026-12-30,complete,9,7,1,1,1,val,0,0,0,0,,,smoke test
+pilot-002,2026-12-30,complete,9,7,1,1,20,val,0.69211,0.77778,0.85606,0.49357,,,epoch 13 best validation
+pilot-003,2026-12-30,complete,9,7,1,1,,test,0.00161,0.2,0.00191,0.000316,0,1,best pilot checkpoint; grouped metrics separate from slice metrics
+expansion-001,2026-12-30,selected_pending_download,50,,,,,,,,,,,,50 additional patients; no training yet

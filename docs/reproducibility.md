@@ -1,0 +1,114 @@
+# Reproduce the research workflow
+
+The recorded results are from real LIDC-IDRI CT data in a small exploratory pilot. The original NoduleX course report and weights are not part of this reconstruction. All results, including failures, are tracked in the [experiment log](../experiments/README.md).
+
+## 1. Environment
+
+Use Python 3.11.18 (pilot) or a compatible 3.11/3.12 version.
+
+```bash
+git clone https://github.com/jennyfzhao/lung-nodule-detection.git
+cd lung-nodule-detection
+conda create -n lung-nodule python=3.11 -y
+conda activate lung-nodule
+python -m pip install -r requirements-ml.txt
+python -m pytest -q
+```
+
+For exact historical versions on the same supported platform, see [pilot environment freeze](../experiments/environment/pilot-training-requirements.txt) (recorded after training in the unchanged training environment). Cross-platform PyTorch wheels and MPS behavior may differ. Record `python --version`, `pip freeze`, hardware/device, and repository commit when running an experiment.
+
+Separately install IDC download tooling:
+
+```bash
+conda create -n idc-download python=3.11 -y
+conda activate idc-download
+pip install idc-index==0.14.0 idc-index-data==26.0.0
+```
+
+The download environment freeze is [here](../experiments/environment/idc-download-requirements.txt). Obtain data from the [TCIA LIDC-IDRI collection](https://www.cancerimagingarchive.net/collection/lidc-idri/) and follow its terms and citation requirements. Download and extract LIDC-XML-only.zip to `data/annotations/`. The original machine used a separate Downloads folder; examples use paths relative to the project. Data stays ignored by Git.
+
+## 2. Retrieve the original cohort using frozen identities
+
+```bash
+python select_cohort.py download \
+  --selection experiments/cohorts/pilot_selection.csv \
+  --destination data/dicom
+conda activate lung-nodule
+python build_manifest.py --dicom data/dicom --annotations data/annotations \
+  --selection experiments/cohorts/pilot_selection.csv --output data/manifest.csv
+python build_manifest.py --dicom data/dicom --annotations data/annotations \
+  --selection experiments/cohorts/pilot_selection.csv \
+  --split-file experiments/cohorts/pilot_split.json \
+  --partition train val test --output data/manifest_pilot.csv
+python build_manifest.py --dicom data/dicom --annotations data/annotations \
+  --selection experiments/cohorts/pilot_selection.csv \
+  --split-file experiments/cohorts/pilot_split.json \
+  --partition test --output data/test.csv
+```
+
+The download is one CT series per patient. The manifest tool requires unique series directories and XML matches. The original 10-patient cohort was checked for SOP-instance and axial-position alignment; patient 0009 was excluded from the training pilot for annotation review (not a confirmed negative case). Review the [recorded QC](../experiments/cohorts/pilot_annotation_qc.csv) and visual overlays before training. No image-level samples should enter multiple patient partitions.
+
+## 3. Prepare the exact pilot split
+
+```bash
+python prepare.py data/manifest_pilot.csv data/yolo \
+  --seed 42 --split-file experiments/cohorts/pilot_split.json
+```
+
+Expected: train 7 patients / 1,222 slices; val 1 / 133; test 1 / 241. Preserve empty-label/background slices. Native axial geometry is retained; YOLO resizes inputs to 640. The script creates a fresh output directory and refuses to overwrite it. The annotation method is an overlap-based two-reader heuristic, not a validated segmentation consensus.
+
+## 4. Train the initial experiments
+
+```bash
+python train.py data/yolo/data.yaml --device mps --epochs 1 --batch 4 --name pilot_smoke_repro
+python train.py data/yolo/data.yaml --device mps --epochs 20 --batch 4 --name pilot_baseline_repro
+```
+
+Use `--device cpu` or `--device 0` (CUDA GPU) where appropriate; record the change. Both runs start from pretrained YOLOv8n initialization, not from the preceding run. The original names were `nodule_detector` and `nodule_detector-2`. Use the actual output directory printed by Ultralytics; do not assume a path across versions. Save the exact dataset, split, seed, package versions, config, runtime, and checkpoint hash, not the checkpoint itself. Model weights may be downloaded from the upstream package on first use; observe licensing restrictions. Seeded MPS operations can be nondeterministic.
+
+## 5. Held-out evaluation
+
+Set `RUN` to the actual 20-epoch output directory (example is the recorded software's layout):
+
+```bash
+RUN=runs/detect/runs/pilot_baseline_repro
+yolo detect val model="$RUN/weights/best.pt" data=data/yolo/data.yaml \
+  split=test device=mps batch=4 imgsz=640 name=pilot_test_repro
+python evaluate.py --manifest data/test.csv --weights "$RUN/weights/best.pt" \
+  --device mps | tee data/pilot_lesion_metrics.txt
+```
+
+Record slice metrics and lesion metrics separately. The grouped evaluation uses fixed center-distance matching and simplified FROC points; it is not official LUNA16. The pilot test is already known, so rerunning it verifies software rather than supplying a new independent test.
+
+## 6. Archive and log each run
+
+```bash
+python archive_run.py "$RUN" experiments/repro-baseline-001
+```
+
+Use a new destination name per run. Only aggregate plot/metric files, sanitized settings and checkpoint hash metadata are included. No weight files or CT images are copied. For a held-out validation run, record the terminal numerical outputs with their displayed precision and append a summary README. Update `experiments/index.csv` with experiment ID, date, status, split, settings and measured values. Include failed runs; leave unavailable metrics blank rather than entering zero.
+
+## 7. Expansion experiment (current status)
+
+The [50-patient selection](../experiments/cohorts/expansion_selection.csv) is frozen; selection succeeded but data download is still pending. Reproduce selection using:
+
+```bash
+conda activate idc-download
+python select_cohort.py select --annotations data/annotations \
+  --existing-manifest data/manifest.csv --count 50 --seed 42 \
+  --output data/expansion_selection.csv
+```
+
+For actual download, use the committed frozen CSV rather than resampling from a potentially updated IDC index:
+
+```bash
+python select_cohort.py download \
+  --selection experiments/cohorts/expansion_selection.csv \
+  --destination data/dicom_expanded
+```
+
+Next: audit decoded geometry and reference labels, review zero-consensus cases rather than declaring them negative, combine eligible cases, and freeze new train/validation/test membership **before training**. Keep the previously seen pilot test and validation cases out of the new independent test. Compare an all-slice baseline with a training-only sampling intervention using the same validation patients. Do not tune by inspecting new independent test results. No expanded-cohort performance is claimed.
+
+## Citation
+
+Armato III et al. (2015). Data From LIDC-IDRI [Data set]. The Cancer Imaging Archive. https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX.

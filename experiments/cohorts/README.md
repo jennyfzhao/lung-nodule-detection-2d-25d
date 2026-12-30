@@ -1,0 +1,12 @@
+# Frozen cohort records
+
+| File | Contents |
+|---|---|
+| pilot_selection.csv | Public IDC patient IDs and CT series UIDs for all ten original downloads |
+| pilot_split.json | Exact nine-patient pilot partition; absent patient 0009 excluded for annotation review |
+| pilot_annotation_qc.csv | Original ten-patient report: ROI counts, ROI/SOP-z mismatches, consensus boxes and positive slices |
+| expansion_selection.csv | Frozen random 50 newly selected study IDs/series UIDs and estimated series sizes |
+
+Expansion selected using IDC index 0.14.0 / IDC data 26.0.0, seed 42, from 985 eligible patients after excluding all ten pilot IDs and requiring one uniquely matched XML and CT series per patient. Total estimated size: 6.335372176 GB (decimal). Verified unique patients and no overlap; no expanded data was downloaded or evaluated as of this entry.
+
+These are public de-identified collection identifiers and aggregate counts, not scans or local filesystem paths. Dataset credit: Armato III et al., Data From LIDC-IDRI, TCIA (2015), https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX. Use the collection under its applicable data usage terms.

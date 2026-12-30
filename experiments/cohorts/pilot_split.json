@@ -1,0 +1,11 @@
+{
+  "LIDC-IDRI-0004": "test",
+  "LIDC-IDRI-0001": "val",
+  "LIDC-IDRI-0008": "train",
+  "LIDC-IDRI-0003": "train",
+  "LIDC-IDRI-0005": "train",
+  "LIDC-IDRI-0007": "train",
+  "LIDC-IDRI-0002": "train",
+  "LIDC-IDRI-0006": "train",
+  "LIDC-IDRI-0010": "train"
+}

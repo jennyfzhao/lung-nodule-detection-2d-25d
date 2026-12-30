@@ -4,6 +4,15 @@ A reproducible research prototype for chest CT nodule detection, cross-slice can
 
 **Status:** independent reimplementation and extension of the 2026 NoduleX team project by Jenny Zhao, Cynthia Zhang, and Trishna Condoor. This repository contains newly implemented code, not the original team's source, trained model, report, or medical images. It is not a clinical product.
 
+## Experiment history
+
+The real-data pilot on nine LIDC-IDRI patients is complete; a new 50-patient cohort has been selected but not yet downloaded or trained. Best validation mAP50 was 0.85606, but held-out test mAP50 was only 0.00191 (one test patient). The gap is a preliminary result, not evidence of clinical performance.
+
+- [Experiment log and original aggregate plots](experiments/README.md)
+- [Step-by-step reproducible procedure](docs/reproducibility.md)
+- [Pilot results and limitations](docs/pilot-results.md)
+- [Frozen cohorts and QC](experiments/cohorts/README.md)
+
 ## Research question
 
 Can a lightweight 2D object detector generate useful lung nodule candidates from axial CT slices, and can geometrically linked findings be evaluated at the lesion level rather than only at the image level?
@@ -75,7 +84,7 @@ Use a suitable GPU for substantial training. The default pretrained weights may 
 python evaluate.py --manifest data/test.csv --weights runs/nodule_detector/weights/best.pt --device cpu
 ```
 
-The real-data ingestion, annotation matching and training path are implemented but have not been exercised on LIDC images here. Verify them against visual overlays and an independent reference before trusting any result. The current UI is phantom-only; it is not a real patient viewer.
+The ingestion, annotation matching, training and held-out evaluation were exercised on the small LIDC pilot. Clinical validity is not established; see the experimental record for limitations. The current UI is phantom-only; it is not a real patient viewer.
 
 ## Results and limitations
 
@@ -91,6 +100,7 @@ See [experiment notes](docs/experiments.md) and the [improvement roadmap](docs/r
 ## References
 
 - Armato SG III et al. (2011). The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI): a completed reference database of lung nodules on CT scans. *Medical Physics*, 38(2), 915–931. DOI: 10.1118/1.3528204.
+- Armato III et al. (2015). Data From LIDC-IDRI [Data set]. The Cancer Imaging Archive. DOI: 10.7937/K9/TCIA.2015.LO9QL9SX.
 - [LIDC-IDRI collection (TCIA)](https://www.cancerimagingarchive.net/collection/lidc-idri/)
 - [Ultralytics YOLO documentation](https://docs.ultralytics.com/)
 - [LUNA16 evaluation context](https://luna16.grand-challenge.org/)

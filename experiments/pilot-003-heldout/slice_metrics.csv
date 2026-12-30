@@ -1,0 +1,2 @@
+split,patients,images,instances,precision,recall,map50,map50_95,source
+test,1,241,5,0.00161,0.2,0.00191,0.000316,terminal output (rounded)

@@ -11,9 +11,13 @@ def main():
     p.add_argument("manifest",help="CSV: patient_id,dicom_dir,xml_path,series_uid")
     p.add_argument("output")
     p.add_argument("--seed",type=int,default=42)
+    p.add_argument("--split-file",help="Frozen JSON mapping patient IDs to train/val/test")
     a=p.parse_args()
     rows=list(csv.DictReader(open(a.manifest)))
-    splits=patient_split([r["patient_id"] for r in rows],a.seed)
+    patient_ids={r["patient_id"] for r in rows}
+    splits=json.loads(Path(a.split_file).read_text()) if a.split_file else patient_split(patient_ids,a.seed)
+    if set(splits)!=patient_ids or set(splits.values())!={"train","val","test"}:
+        p.error("Split must match the manifest patients exactly and contain train, val, and test")
     root=Path(a.output).resolve()
     root.mkdir(parents=True,exist_ok=False)
     for split in ("train","val","test"):
