@@ -16,6 +16,8 @@ This is a chronological record of actual runs and planned work. Metrics are expl
 
 | [expansion-007](final-holdout/) | 2026-12-30 | Complete | Frozen 2.5D independent test | 8/15 matched (53.33% sensitivity); 1.25 FP/scan |
 
+See the [step-by-step research journey](../docs/research-journey.md) for the motivation, methods, measured results, and decision at each stage. For background, read the [original coauthored NoduleX report and attribution](../docs/original-project/).
+
 ## Key findings
 
 The high one-patient validation score did not generalize to the independent pilot test patient. The result motivates a larger cohort with more stable validation and a fresh independent test. The pilot test is now exploratory and must not be used for parameter tuning. The expanded all-slice baseline achieved selected validation mAP50 = 0.23940 with 8 validation patients; the fresh test was not evaluated for this baseline. The 25% positive-sample resampling run achieved selected validation mAP50 = 0.18712 and mAP50–95 = 0.09479, below the all-slice baseline on the same validation patients. Paired lesion validation found that resampling increased sensitivity at threshold 0.10 from 8/13 to 9/13 but increased false positives from 9 to 29. 2.5D input improved selected mAP50 (+0.02906) but slightly reduced mAP50–95 (−0.00260) relative to 2D all-slice. Paired grouped-lesion validation at 0.10 showed 10/13 matched references for 2.5D versus 8/13 for 2D, with one additional unmatched prediction over eight scans. The 2.5D checkpoint and 0.10 threshold were then frozen; the final test matched 8/15 references with 1.25 FP/scan, revealing a 23.59-point sensitivity drop relative to validation. The final test results must not be used for tuning.

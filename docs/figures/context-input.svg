@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-label="Schematic 2D repeated central slice versus 2.5D adjacent slice input">
+<rect width="880" height="330" fill="#ffffff" rx="12"/>
+<g font-family="Arial,sans-serif" fill="#172d40">
+<text x="30" y="32" font-size="22" font-weight="bold">How adjacent-slice context changes the detector input</text>
+<text x="30" y="53" font-size="13" fill="#5d6f7b">Schematic only — not patient images. The same central reference box is used.</text>
+<text x="30" y="91" font-size="17" font-weight="bold">2D · repeated central slice</text>
+<text x="30" y="211" font-size="17" font-weight="bold">2.5D · neighboring axial slices</text>
+</g>
+<defs><g id="slice"><rect width="80" height="80" rx="8" fill="#344453"/><ellipse cx="40" cy="40" rx="32" ry="28" fill="#b2bec6"/><ellipse cx="27" cy="40" rx="13" ry="20" fill="#415365"/><ellipse cx="53" cy="40" rx="13" ry="20" fill="#415365"/><circle cx="28" cy="34" r="5" fill="#e9eff3"/></g><g id="prev"><rect width="80" height="80" rx="8" fill="#344453"/><ellipse cx="40" cy="40" rx="32" ry="28" fill="#b2bec6"/><ellipse cx="27" cy="40" rx="13" ry="20" fill="#415365"/><ellipse cx="53" cy="40" rx="13" ry="20" fill="#415365"/><circle cx="28" cy="34" r="3" fill="#e9eff3"/></g><g id="next"><rect width="80" height="80" rx="8" fill="#344453"/><ellipse cx="40" cy="40" rx="32" ry="28" fill="#b2bec6"/><ellipse cx="27" cy="40" rx="13" ry="20" fill="#415365"/><ellipse cx="53" cy="40" rx="13" ry="20" fill="#415365"/><circle cx="29" cy="35" r="4" fill="#e9eff3"/></g></defs>
+<g font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#314b5c">
+<g transform="translate(35 100)"><use href="#slice"/><text x="40" y="97">R: z</text></g>
+<g transform="translate(130 100)"><use href="#slice"/><text x="40" y="97">G: z</text></g>
+<g transform="translate(225 100)"><use href="#slice"/><text x="40" y="97">B: z</text></g>
+<g transform="translate(35 220)"><use href="#prev"/><text x="40" y="97">R: z−1</text></g>
+<g transform="translate(130 220)"><use href="#slice"/><text x="40" y="97">G: z</text></g>
+<g transform="translate(225 220)"><use href="#next"/><text x="40" y="97">B: z+1</text></g>
+<path d="M329 140H382 M329 260H382" fill="none" stroke="#557185" stroke-width="2"/><path d="m382 140-9-5v10z M382 260l-9-5v10z" fill="#557185"/>
+<rect x="395" y="104" width="170" height="72" rx="10" fill="#edf1f4" stroke="#a5b5c1"/>
+<rect x="395" y="224" width="170" height="72" rx="10" fill="#e6f3f1" stroke="#4a8883"/>
+<text x="480" y="133" font-weight="bold">3-channel input</text><text x="480" y="151">same image ×3</text>
+<text x="480" y="253" font-weight="bold">3-channel input</text><text x="480" y="271">anatomic context</text>
+<path d="M565 140H611 M565 260H611" stroke="#557185" stroke-width="2"/><path d="m611 140-9-5v10z M611 260l-9-5v10z" fill="#557185"/>
+<rect x="620" y="104" width="225" height="72" rx="10" fill="#edf1f4" stroke="#a5b5c1"/>
+<rect x="620" y="224" width="225" height="72" rx="10" fill="#e6f3f1" stroke="#4a8883"/>
+<text x="732" y="134" font-weight="bold">YOLOv8n</text><text x="732" y="151">central-slice prediction</text>
+<text x="732" y="254" font-weight="bold">YOLOv8n</text><text x="732" y="271">central-slice prediction</text>
+</g></svg>

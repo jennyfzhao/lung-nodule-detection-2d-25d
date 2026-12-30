@@ -2,9 +2,11 @@
 
 **Jenny Zhao · Independent bioinformatics and biomedical ML research project**
 
-A reproducible, research-only pipeline for detecting lung nodule candidates in chest CT and evaluating them as grouped lesions across adjacent slices. This project is an independent reimplementation and extension of the 2026 NoduleX team project by Jenny Zhao, Cynthia Zhang, and Trishna Condoor; the original team's code, report, model weights, and CT images are not redistributed.
+A reproducible, research-only pipeline for detecting lung nodule candidates in chest CT and evaluating them as grouped lesions across adjacent slices. This project is an independent reimplementation and extension of the 2026 NoduleX team project by Jenny Zhao, Cynthia Zhang, and Trishna Condoor; the original team's code, model weights and CT images are not redistributed. The [original coauthored NoduleX report](docs/original-project/NoduleX_Report.pdf) is included with permission as historical context; the current results are from independent follow-up work.
 
 **Python · PyTorch / Ultralytics YOLOv8n · DICOM / LIDC XML · NumPy · patient-level validation · Streamlit**
+
+[Original team report](docs/original-project/NoduleX_Report.pdf) · [Full research journey](docs/research-journey.md) · [Final test](experiments/final-holdout/) · [Reproduce the workflow](docs/reproducibility.md)
 
 ## Research question
 
@@ -26,6 +28,21 @@ The final 2.5D checkpoint and confidence threshold (0.10) were selected using va
 ![Validation versus independent test performance](experiments/final-holdout/validation_test_comparison.svg)
 
 The 23.59-percentage-point sensitivity decrease highlights the limits of generalization on this small cohort. The model misses nearly half of the independent test references and is **not a clinical tool**. See the [final evaluation and limitations](experiments/final-holdout/) and [frozen model selection](experiments/final-selection.json).
+
+## Research journey: decisions and results
+
+| Stage | What I did | What I learned / obtained |
+|---|---|---|
+| [1. Original NoduleX](docs/original-project/) | Co-developed the initial CT detection and review concept | Preliminary detector with limited recall motivated a focused follow-up |
+| [2. Pilot](experiments/pilot-002-baseline/) | Trained a 20-epoch model on nine eligible patients | Validation mAP@50 of 0.85606; [pilot test mAP@50](experiments/pilot-003-heldout/) of 0.00191 exposed weak generalization |
+| [3. Cohort expansion and QC](docs/expanded-cohort.md) | Audited 50 new cases, retained 40 and combined with nine pilot cases | 49 patients, 11,630 verified image-label pairs, frozen 33/8/8 split |
+| [4. All-slice baseline](experiments/expansion-003-baseline/) | Trained YOLOv8n with all 8,000 training images | Validation mAP@50 0.23940; 8/13 grouped references matched at threshold 0.10 |
+| [5. Positive resampling](experiments/expansion-004-sampling/) | Increased positive sampling to 25% while controlling training budget | 9/13 matched but 29 unmatched predictions versus nine for baseline; weaker trade-off |
+| [6. 2.5D context](experiments/expansion-006-context/) | Encoded neighboring slices, verified pairs and trained same architecture | 10/13 grouped references matched; validation sensitivity 76.92%, mAP@50 0.26846 |
+| [7. Validation error audit and model freeze](experiments/final-selection.json) | Examined size-stratified counts, generated local review gallery, selected 2.5D at 0.10 | Frozen checkpoint and threshold fingerprints before independent test |
+| [8. Independent test](experiments/final-holdout/) | Evaluated selected method once on eight new test patients | 8/15 matched references; 53.33% sensitivity, revealing a generalization gap |
+
+For the question, method, measured outcome, decision, and source evidence at every stage, see the [complete research journey](docs/research-journey.md).
 
 ## Dataset and workflow
 
@@ -53,6 +70,8 @@ flowchart TD
   I --> J[Independent test once]
   D --> K[Local-only validation error review]
 ```
+
+![Schematic comparison of repeated central-slice and adjacent-slice channels](docs/figures/context-input.svg)
 
 2.5D uses the previous, central and following axial slices as three image channels; YOLOv8n remains a 2D detector, not a fully 3D network. Candidates are linked using physical spacing and group centers are matched one-to-one within 5 mm. See [cohort QC](docs/expanded-cohort.md) and [experiment design](experiments/README.md).
 
@@ -88,7 +107,7 @@ The small sample and approximate in-plane box measurements limit interpretation.
 |---|---|
 | [nodules/](nodules/) | CT ingestion, annotation processing, candidate grouping and evaluation |
 | [experiments/](experiments/) | Original aggregate run metrics, configurations, plots, frozen cohorts and final holdout result |
-| [docs/](docs/) | Reproducibility, cohort quality control, validation and future work |
+| [docs/](docs/) | Research journey, historical team report, reproducibility, quality control and future work |
 | [tests/](tests/) | Synthetic geometry, matching, split guards and archive integrity tests |
 | [app.py](app.py) | Local Streamlit phantom-only review demonstration |
 | [final_holdout.py](final_holdout.py) | Checkpoint and threshold freeze, then guarded test inference |
@@ -121,6 +140,8 @@ For the actual real-data experiment, obtain authorized de-identified data from [
 See [experiment history](experiments/README.md), [pilot limitations](docs/pilot-results.md), and [future research roadmap](docs/roadmap.md).
 
 ## References
+
+- Zhao J., Zhang C., Condoor T. (2026). *NoduleX: Integrated AI Tool for Detecting and Classifying Lung Nodules.* CSCI3397 team project report. [Report and historical context](docs/original-project/).
 
 - Armato SG III et al. (2011). The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI): a completed reference database of lung nodules on CT scans. *Medical Physics*, 38(2), 915–931. DOI: 10.1118/1.3528204.
 - Armato III et al. (2015). Data From LIDC-IDRI [Data set]. The Cancer Imaging Archive. DOI: 10.7937/K9/TCIA.2015.LO9QL9SX.
