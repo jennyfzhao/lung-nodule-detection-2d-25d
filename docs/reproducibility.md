@@ -132,14 +132,18 @@ python archive_run.py runs/detect/runs/expanded_baseline experiments/repro-expan
 
 See the actual [baseline record](../experiments/expansion-003-baseline/). The original run did not perform a separate expanded smoke test. Inspect validation results only for selecting changes. The independent test remains locked.
 
-## 10. Fixed-budget training-slice resampling (prepared)
+## 10. Fixed-budget training-slice resampling (complete)
 
 ```bash
 python balance_dataset.py data/yolo_expanded data/yolo_expanded_balanced --positive-fraction .25 --seed 42
 python train.py data/yolo_expanded_balanced/data.yaml --device mps --epochs 20 --batch 4 --name expanded_balanced
 ```
 
-See [sampling protocol](../experiments/expansion-004-sampling/). Keep the patient split and held-out image/label pairs unchanged. Compare both models on validation only; select the final model and operating threshold before independent test evaluation. Archive the new run separately. Training/results are pending.
+See [sampling protocol](../experiments/expansion-004-sampling/). Keep the patient split and held-out image/label pairs unchanged. Compare both models on validation only; select the final model and operating threshold before independent test evaluation. Archive the new run separately: `python archive_run.py runs/detect/runs/expanded_balanced experiments/repro-expanded-balanced`. See the recorded outcome: slice AP decreased relative to the all-slice baseline.
+
+## 11. Paired grouped-lesion validation (planned)
+
+Follow the [paired validation protocol](../experiments/expansion-005-lesion-comparison/) to evaluate the two best checkpoints on the same eight scans at fixed confidence thresholds. Preserve the JSON outputs and report sensitivity and false positives per scan. Keep the independent test locked until model and operating point are selected.
 
 ## Citation
 

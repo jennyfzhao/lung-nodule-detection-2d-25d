@@ -1,0 +1,26 @@
+{
+  "run_directory_name": "expanded_balanced",
+  "archived_files": [
+    "results.csv",
+    "results.svg",
+    "BoxPR_curve.svg",
+    "BoxF1_curve.svg",
+    "BoxP_curve.svg",
+    "BoxR_curve.svg",
+    "confusion_matrix.svg",
+    "confusion_matrix_normalized.svg",
+    "args.yaml"
+  ],
+  "local_checkpoint_hashes": {
+    "best.pt": {
+      "sha256": "bfc07d825fa35797c546f03bbf5d47ce874989c2d2c6152818acc64cd9bcb709",
+      "bytes": 6503850
+    },
+    "last.pt": {
+      "sha256": "365126afb90b53b4df642d71ebf2bbb4f268efdf4afd90b44998f37401662607",
+      "bytes": 6503850
+    }
+  },
+  "note": "Weights, CT images and prediction overlays remain local.",
+  "pretrained_initialization_local_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+}
