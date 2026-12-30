@@ -109,7 +109,7 @@ The small sample and approximate in-plane box measurements limit interpretation.
 | [experiments/](experiments/) | Original aggregate run metrics, configurations, plots, frozen cohorts and final holdout result |
 | [docs/](docs/) | Research journey, historical team report, reproducibility, quality control and future work |
 | [tests/](tests/) | Synthetic geometry, matching, split guards and archive integrity tests |
-| [app.py](app.py) | Local Streamlit phantom-only review demonstration |
+| [app.py](app.py) · [research_app.py](research_app.py) | Synthetic demo and local validation-only trained-detector viewer |
 | [final_holdout.py](final_holdout.py) | Checkpoint and threshold freeze, then guarded test inference |
 
 ## Reproduce the software
@@ -126,6 +126,8 @@ streamlit run app.py --server.address 127.0.0.1
 ```
 
 The quick start does not require downloaded CT data or a trained model. The Streamlit demo uses a synthetic phantom and scripted detections; its metrics test software behavior, not trained-model performance.
+
+**Try the trained detector locally:** If you have the prepared public validation CT data and original frozen checkpoint, run `python -m streamlit run research_app.py --server.address 127.0.0.1` in the ML environment. This interactive research-only viewer runs the actual 2.5D detector, displays grouped candidates on axial slices, and optionally overlays reader-consensus references. It does not accept personal scans or expose the independent test. See the [local viewer guide](docs/local-viewer.md).
 
 For the actual real-data experiment, obtain authorized de-identified data from [TCIA LIDC-IDRI](https://www.cancerimagingarchive.net/collection/lidc-idri/) and follow the [full reproduction guide](docs/reproducibility.md). The frozen split and cohort QC files use public dataset identifiers from IDC. Generated manifests with local paths, scans, annotations, model weights, private review records and candidate images remain local. Check the applicable dataset and upstream software/weight usage terms before redistribution. The final test result has already been recorded; do not use it for iterative tuning.
 
