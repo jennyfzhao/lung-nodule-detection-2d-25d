@@ -1,0 +1,8 @@
+{
+  "verified": {
+    "train": 8000,
+    "val": 1947,
+    "test": 1683
+  },
+  "test_pixels_inspected": false
+}

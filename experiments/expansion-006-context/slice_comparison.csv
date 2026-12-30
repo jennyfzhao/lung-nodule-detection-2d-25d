@@ -1,0 +1,4 @@
+model,selected_epoch,precision,recall,map50,map50_95,confusion_matrix_matched,confusion_matrix_unmatched_predictions,confusion_matrix_unmatched_references
+2D all-slice,19,0.33451,0.24167,0.2394,0.12936,77,3011,27
+2D positive resampling,10,0.28132,0.23077,0.18712,0.09479,73,3902,31
+2.5D all-slice,18,0.5205,0.29808,0.26846,0.12676,65,2088,39

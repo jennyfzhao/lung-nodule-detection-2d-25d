@@ -18,6 +18,6 @@ These are **software sanity-check results, not trained detector results**. The c
 
 The original course project used a small training cohort and reported limited recall and false positives. The original report, metrics, weights and logs are not redistributed. This implementation has not reproduced that experiment.
 
-## Evaluation protocol to run next
+## Evaluation protocol and completed experiment
 
-Freeze patient-level train/validation/test membership and preserve negative cases. Train a single-class baseline and select thresholds using validation only. Report slice mAP, lesion-level FROC, patient-clustered bootstrap confidence intervals, and error examples. Report test cohort size, prevalence and acquisition variation. Treat the test cohort as locked: do not use it for iterative threshold selection.
+The [expanded experiment log](../experiments/README.md) documents the patient-level frozen split, single-class baseline, resampling, 2.5D experiment, and model selection. The [independent test result](../experiments/final-holdout/) reports grouped sensitivity and false positives per scan at the frozen threshold. Patient-clustered confidence intervals and adjudicated error categories remain future work; do not use the recorded test for further threshold selection.

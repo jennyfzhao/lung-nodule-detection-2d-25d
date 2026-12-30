@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 345" role="img" aria-label="Validation versus independent test lesion detection metrics at fixed confidence threshold 0.10">
+<rect width="800" height="345" fill="#fff"/><g font-family="Arial,sans-serif" fill="#1c2d3c"><text x="26" y="33" font-size="23" font-weight="bold">Generalization to the independent test cohort</text>
+<text x="26" y="56" font-size="13" fill="#566777">Frozen 2.5D detector · confidence 0.10 · 8 scans per partition</text>
+<rect x="26" y="75" width="13" height="13" rx="2" fill="#137f79"/><text x="46" y="86" font-size="13">Validation</text><rect x="160" y="75" width="13" height="13" rx="2" fill="#607da8"/><text x="180" y="86" font-size="13">Independent test</text>
+<text x="26" y="122" font-weight="bold" font-size="14">Sensitivity</text>
+<rect x="26" y="129" width="525" height="17" rx="4" fill="#e9eef1"/><rect x="26" y="129" width="403.8" height="17" rx="4" fill="#137f79"/><text x="435.8" y="142" font-size="13">76.9% (10/13)</text>
+<rect x="26" y="152" width="525" height="17" rx="4" fill="#e9eef1"/><rect x="26" y="152" width="280.0" height="17" rx="4" fill="#607da8"/><text x="312.0" y="165" font-size="13">53.3% (8/15)</text>
+<text x="26" y="207" font-weight="bold" font-size="14">Precision</text>
+<rect x="26" y="214" width="525" height="17" rx="4" fill="#e9eef1"/><rect x="26" y="214" width="262.5" height="17" rx="4" fill="#137f79"/><text x="294.5" y="227" font-size="13">50.0% (10/20)</text>
+<rect x="26" y="237" width="525" height="17" rx="4" fill="#e9eef1"/><rect x="26" y="237" width="233.3" height="17" rx="4" fill="#607da8"/><text x="265.3" y="250" font-size="13">44.4% (8/18)</text>
+<rect x="26" y="284" width="748" height="39" rx="6" fill="#edf5f4"/><text x="40" y="308" font-size="14" font-weight="bold">Unmatched predictions per scan: 1.25 in both partitions (10/8 scans each)</text></g></svg>

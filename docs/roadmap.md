@@ -25,4 +25,4 @@
 - Consider Docker and a GPU training configuration after validating the data pipeline. Never upload medical data or model secrets.
 
 ## Portfolio priority
-Complete steps 1 and 2 first. A defensible, reproducible held-out benchmark and qualitative error analysis will be more valuable for computational oncology, radiomics and biomedical ML applications than adding a sophisticated chatbot before detector validity is established.
+The initial milestone is complete: frozen cohort QC, comparative model development, validation-only threshold selection and the independent test. The final result documents a substantial generalization gap. Future experiments should prioritize improved reference and error adjudication, candidate detection, and a new independent cohort rather than tuning against the recorded test or expanding the UI before detector validity is established.

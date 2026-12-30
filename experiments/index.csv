@@ -7,4 +7,5 @@ expansion-002,2026-12-30,prepared_verified,49,33,8,8,,,,,,,,,9 pilot cases train
 expansion-003,2026-12-30,complete,49,33,8,8,20,val,0.33451,0.24167,0.23940,0.12936,,,epoch 19 selected by validation mAP50-95; independent test locked
 expansion-004,2026-12-30,complete,49,33,8,8,20,val,0.28132,0.23077,0.18712,0.09479,,,epoch 10 selected; 25% positive samples; held-out pairs unchanged; independent test locked
 expansion-005,2026-12-30,complete,49,33,8,8,,val,,,,,,,baseline 8/13 at 1.125 FP/scan; balanced 9/13 at 3.625 FP/scan (threshold 0.10); see full comparison
-expansion-006,2026-12-30,implemented_training_pending,49,33,8,8,,val,,,,,,,2.5D adjacent-slice input; fixed all-slice split and training budget
+expansion-006,2026-12-30,complete,49,33,8,8,20,val,0.52050,0.29808,0.26846,0.12676,10,3,epoch 18 selected by validation mAP50-95; grouped lesion metrics at threshold 0.10 with 10 FP; validation only
+expansion-007,2026-12-30,complete,49,33,8,8,,test,,,,,8,7,2.5D frozen confidence 0.10; grouped precision 0.44444 and sensitivity 0.53333; 10 FP across 8 scans; no slice AP evaluated

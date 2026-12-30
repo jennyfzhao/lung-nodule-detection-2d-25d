@@ -130,7 +130,7 @@ python train.py data/yolo_expanded/data.yaml --device mps --epochs 20 --batch 4 
 python archive_run.py runs/detect/runs/expanded_baseline experiments/repro-expanded-baseline
 ```
 
-See the actual [baseline record](../experiments/expansion-003-baseline/). The original run did not perform a separate expanded smoke test. Inspect validation results only for selecting changes. The independent test remains locked.
+See the actual [baseline record](../experiments/expansion-003-baseline/). The original run did not perform a separate expanded smoke test. Inspect validation results only for selecting changes. At this stage the independent test was locked; the baseline was not evaluated on it.
 
 ## 10. Fixed-budget training-slice resampling (complete)
 
@@ -145,9 +145,13 @@ See [sampling protocol](../experiments/expansion-004-sampling/). Keep the patien
 
 Follow the [paired validation protocol](../experiments/expansion-005-lesion-comparison/) to evaluate the two best checkpoints on the same eight scans at fixed confidence thresholds. Preserve the JSON outputs and report sensitivity and false positives per scan. Keep the independent test locked until model and operating point are selected.
 
-## 12. Adjacent-slice 2.5D detection (implemented, training pending)
+## 12. Adjacent-slice 2.5D detection (training and paired validation complete)
 
-Follow the [2.5D experiment protocol](../experiments/expansion-006-context/) to generate, verify, train and evaluate three-channel adjacent-slice inputs without changing patient membership or central-slice labels. Use the explicit `--input-mode 2.5d` for preparation, training and lesion evaluation.
+Follow the [2.5D experiment protocol](../experiments/expansion-006-context/) to generate, verify, train and evaluate three-channel adjacent-slice inputs without changing patient membership or central-slice labels. Use the explicit `--input-mode 2.5d` for preparation, training and lesion evaluation. The real training run is archived under the linked experiment. Run `python validation_error_analysis.py --device mps --output data/paired_validation_errors.json --private-review data/paired_validation_review.json` for paired lesion-level evaluation and exploratory diameter strata. The aggregate validation output is archived in the linked experiment. Keep private review records local; do not tune on the independent test. Freeze model and threshold before test evaluation.
+
+## 13. Final validation review and independent evaluation
+
+The [final validation plan](final-validation-plan.md) records the procedure. The final selection and [independent test result](../experiments/final-holdout/) are now archived. The final test must no longer be treated as an untouched development resource; do not tune based on it.
 
 ## Citation
 

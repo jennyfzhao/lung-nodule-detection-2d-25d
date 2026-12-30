@@ -1,0 +1,3 @@
+partition,slices,positive_slices,reference_boxes,median_long_side_fraction,long_side_le_2pct,long_side_le_5pct
+train,8000,471,495,0.02734375,155,391
+val,1947,103,104,0.028808595,25,85

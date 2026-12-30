@@ -1,0 +1,40 @@
+{
+  "partition": "independent test",
+  "research_only": true,
+  "scans": 8,
+  "reference_lesions": 15,
+  "selection_sha256": "b87822c6ee122b4a3f7e28dd36f388fd17daaf4b649865fb0bfecc11b97f126e",
+  "selection": {
+    "research_only": true,
+    "model": "context",
+    "input_mode": "2.5d",
+    "run": "expanded_25d",
+    "checkpoint": "best.pt",
+    "checkpoint_sha256": "179d036a39ed0594259e331752363f0b1a9e15764e1d1bff971a5f706c7371d8",
+    "split_sha256": "15b85c45ec356068a7339accb98f451eb996b2e50377754f866a1986e4ba98b2",
+    "validation_sha256": "1bf41273da0c8b1de33eb2fbda8cf0d5d6950684d9ccfabf9afeba1a4f6dbec9",
+    "confidence_threshold": 0.1,
+    "inference_confidence_floor": 0.05,
+    "match_tolerance_mm": 5.0,
+    "validation_operating_point": {
+      "threshold": 0.1,
+      "tp": 10,
+      "fp": 10,
+      "fn": 3,
+      "sensitivity": 0.7692307692307693,
+      "precision": 0.5,
+      "fp_per_scan": 1.25
+    },
+    "selection_rationale": "Prioritize lesion sensitivity based on paired validation results."
+  },
+  "matching": "grouped one-to-one center distance <=5 mm",
+  "metrics": {
+    "threshold": 0.1,
+    "tp": 8,
+    "fp": 10,
+    "fn": 7,
+    "sensitivity": 0.5333333333333333,
+    "precision": 0.4444444444444444,
+    "fp_per_scan": 1.25
+  }
+}

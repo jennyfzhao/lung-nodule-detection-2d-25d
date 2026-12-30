@@ -12,3 +12,11 @@ outputs/
 *.npz
 .env
 .DS_Store
+
+# Local agent settings and private environment files
+.agents/
+.claude/
+*.safetensors
+*.ckpt
+*.nii
+*.nii.gz
