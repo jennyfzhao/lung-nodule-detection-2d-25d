@@ -11,11 +11,12 @@ This is a chronological record of actual runs and planned work. Metrics are expl
 | [expansion-002](cohorts/expanded_split.json) | 2026-12-30 | Prepared; verified | 49 total included patients; fresh validation and test | 33 train / 8 val / 8 test |
 | [expansion-003](expansion-003-baseline/) | 2026-12-30 | Complete | Expanded all-slice 20-epoch baseline | Best selected validation mAP50–95 = 0.12936; test locked |
 | [expansion-004](expansion-004-sampling/) | 2026-12-30 | Complete | Train-only 25% positive resampling | Selected validation mAP50–95 = 0.09479; lower than baseline |
-| [expansion-005](expansion-005-lesion-comparison/) | 2026-12-30 | Planned | Paired grouped-lesion validation | Sensitivity versus false positives per scan |
+| [expansion-005](expansion-005-lesion-comparison/) | 2026-12-30 | Complete | Paired grouped-lesion validation | Baseline 8/13 at 1.125 FP/scan; balanced 9/13 at 3.625 FP/scan (threshold 0.10) |
+| [expansion-006](expansion-006-context/) | 2026-12-30 | Implemented; training pending | 2.5D adjacent-slice input | Same frozen cohort; compare to 2D baseline |
 
 ## Key findings
 
-The high one-patient validation score did not generalize to the independent pilot test patient. The result motivates a larger cohort with more stable validation and a fresh independent test. The pilot test is now exploratory and must not be used for parameter tuning. The expanded all-slice baseline achieved selected validation mAP50 = 0.23940 with 8 validation patients; its fresh test remains locked. The 25% positive-sample resampling run achieved selected validation mAP50 = 0.18712 and mAP50–95 = 0.09479, below the all-slice baseline on the same validation patients. Next, compare the two checkpoints at lesion level on validation only.
+The high one-patient validation score did not generalize to the independent pilot test patient. The result motivates a larger cohort with more stable validation and a fresh independent test. The pilot test is now exploratory and must not be used for parameter tuning. The expanded all-slice baseline achieved selected validation mAP50 = 0.23940 with 8 validation patients; its fresh test remains locked. The 25% positive-sample resampling run achieved selected validation mAP50 = 0.18712 and mAP50–95 = 0.09479, below the all-slice baseline on the same validation patients. Paired lesion validation found that resampling increased sensitivity at threshold 0.10 from 8/13 to 9/13 but increased false positives from 9 to 29. Retain the 2D all-slice baseline for the next controlled 2.5D experiment.
 
 ![Validation training curves, original 20-epoch run](pilot-002-baseline/results.svg)
 

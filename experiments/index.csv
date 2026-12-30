@@ -6,4 +6,5 @@ expansion-001,2026-12-30,downloaded_audited,50,,,,,,,,,,,,"50 additional patient
 expansion-002,2026-12-30,prepared_verified,49,33,8,8,,,,,,,,,9 pilot cases train only; 40 newly eligible; 11630 verified image-label pairs
 expansion-003,2026-12-30,complete,49,33,8,8,20,val,0.33451,0.24167,0.23940,0.12936,,,epoch 19 selected by validation mAP50-95; independent test locked
 expansion-004,2026-12-30,complete,49,33,8,8,20,val,0.28132,0.23077,0.18712,0.09479,,,epoch 10 selected; 25% positive samples; held-out pairs unchanged; independent test locked
-expansion-005,2026-12-30,planned,49,33,8,8,,val,,,,,,,paired grouped-lesion evaluation; same eight validation patients
+expansion-005,2026-12-30,complete,49,33,8,8,,val,,,,,,,baseline 8/13 at 1.125 FP/scan; balanced 9/13 at 3.625 FP/scan (threshold 0.10); see full comparison
+expansion-006,2026-12-30,implemented_training_pending,49,33,8,8,,val,,,,,,,2.5D adjacent-slice input; fixed all-slice split and training budget

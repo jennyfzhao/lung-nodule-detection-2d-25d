@@ -1,0 +1,41 @@
+{
+  "mode": "held-out manifest (caller responsible for split)",
+  "metrics": [
+    {
+      "threshold": 0.1,
+      "tp": 8,
+      "fp": 9,
+      "fn": 5,
+      "sensitivity": 0.6153846153846154,
+      "precision": 0.47058823529411764,
+      "fp_per_scan": 1.125
+    },
+    {
+      "threshold": 0.25,
+      "tp": 5,
+      "fp": 3,
+      "fn": 8,
+      "sensitivity": 0.38461538461538464,
+      "precision": 0.625,
+      "fp_per_scan": 0.375
+    },
+    {
+      "threshold": 0.5,
+      "tp": 3,
+      "fp": 1,
+      "fn": 10,
+      "sensitivity": 0.23076923076923078,
+      "precision": 0.75,
+      "fp_per_scan": 0.125
+    },
+    {
+      "threshold": 0.75,
+      "tp": 2,
+      "fp": 0,
+      "fn": 11,
+      "sensitivity": 0.15384615384615385,
+      "precision": 1.0,
+      "fp_per_scan": 0.0
+    }
+  ]
+}

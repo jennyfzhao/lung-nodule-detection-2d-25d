@@ -43,3 +43,16 @@ def test_xml_consensus(tmp_path):
     xml.write_text("<LidcReadMessage><ResponseHeader><SeriesInstanceUid>1.2.3</SeriesInstanceUid></ResponseHeader>"+session*2+"</LidcReadMessage>")
     assert len(read_annotations(xml,np.array([0.]),(1,1,1),series_uid="1.2.3"))==1
     with pytest.raises(ValueError): read_annotations(xml,np.array([0.]),(1,1,1),series_uid="9")
+
+def test_slice_context_and_inference_channel_order():
+    v=np.array([np.full((2,3),h) for h in [-1000,-300,400]])
+    rgb=slice_rgb(v,1,"2.5d")
+    assert rgb.shape==(2,3,3) and rgb.dtype==np.uint8
+    assert rgb[0,0].tolist()==[0,128,255]
+    assert slice_rgb(v,0,"2.5d")[0,0].tolist()==[0,0,128]
+    assert slice_rgb(v,2,"2.5d")[0,0].tolist()==[128,255,255]
+    assert slice_rgb(v,1)[0,0].tolist()==[128,128,128]
+    bgr=slice_bgr(v,1,"2.5d")
+    assert bgr.flags.c_contiguous and bgr[0,0].tolist()==[255,128,0]
+    with pytest.raises(IndexError): slice_rgb(v,3)
+    with pytest.raises(ValueError): slice_rgb(v,1,"unknown")

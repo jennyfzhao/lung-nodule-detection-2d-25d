@@ -141,9 +141,13 @@ python train.py data/yolo_expanded_balanced/data.yaml --device mps --epochs 20 -
 
 See [sampling protocol](../experiments/expansion-004-sampling/). Keep the patient split and held-out image/label pairs unchanged. Compare both models on validation only; select the final model and operating threshold before independent test evaluation. Archive the new run separately: `python archive_run.py runs/detect/runs/expanded_balanced experiments/repro-expanded-balanced`. See the recorded outcome: slice AP decreased relative to the all-slice baseline.
 
-## 11. Paired grouped-lesion validation (planned)
+## 11. Paired grouped-lesion validation (complete)
 
 Follow the [paired validation protocol](../experiments/expansion-005-lesion-comparison/) to evaluate the two best checkpoints on the same eight scans at fixed confidence thresholds. Preserve the JSON outputs and report sensitivity and false positives per scan. Keep the independent test locked until model and operating point are selected.
+
+## 12. Adjacent-slice 2.5D detection (implemented, training pending)
+
+Follow the [2.5D experiment protocol](../experiments/expansion-006-context/) to generate, verify, train and evaluate three-channel adjacent-slice inputs without changing patient membership or central-slice labels. Use the explicit `--input-mode 2.5d` for preparation, training and lesion evaluation.
 
 ## Citation
 

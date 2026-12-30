@@ -1,14 +1,13 @@
 """Optional YOLOv8 adapter. Requires locally supplied trained weights."""
-from .core import Box,window_hu
+from .core import Box,slice_bgr
 
-def predict(volume, weights, confidence=.1, device="cpu"):
+def predict(volume, weights, confidence=.1, device="cpu", input_mode="2d"):
     from ultralytics import YOLO
     model=YOLO(str(weights))
     out=[]
-    for z,slice_hu in enumerate(volume):
-        image=window_hu(slice_hu)
-        rgb=image[:,:,None].repeat(3,axis=2)
-        result=model.predict(rgb,imgsz=640,conf=confidence,device=device,verbose=False)[0]
+    for z in range(len(volume)):
+        image=slice_bgr(volume,z,input_mode)
+        result=model.predict(image,imgsz=640,conf=confidence,device=device,verbose=False)[0]
         for xyxy,score in zip(result.boxes.xyxy.cpu().tolist(),result.boxes.conf.cpu().tolist()):
             out.append(Box(z,*xyxy,float(score)))
     return out

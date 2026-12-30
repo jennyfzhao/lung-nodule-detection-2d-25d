@@ -74,3 +74,26 @@ def test_balanced_dataset_preserves_holdouts(tmp_path):
         for sub in ["images","labels"]:
             assert {p.name:p.read_bytes() for p in (src/sub/part).iterdir()}=={p.name:p.read_bytes() for p in (dst/sub/part).iterdir()}
     assert (src/"split.json").read_bytes()==(dst/"split.json").read_bytes()
+
+def test_verify_context_dataset(tmp_path):
+    from verify_context import verify
+    from nodules.core import slice_rgb
+    from PIL import Image
+    import numpy as np
+    import json
+    source,context=tmp_path/"source",tmp_path/"context"
+    volume=np.array([np.full((3,4),v) for v in (-1000,-300,400)])
+    for root,mode in [(source,"2d"),(context,"2.5d")]:
+        root.mkdir()
+        (root/"split.json").write_text(json.dumps({"a":"train","b":"val","c":"test"}))
+        for part in ("train","val","test"):
+            for sub in ("images","labels"):
+                (root/sub/part).mkdir(parents=True)
+            for i in range(3):
+                name=f"study00000_{i:04d}"
+                Image.fromarray(slice_rgb(volume,i,mode)).save(root/"images"/part/(name+".png"))
+                (root/"labels"/part/(name+".txt")).write_text("0 .5 .5 .2 .2" if i==1 else "")
+    assert verify(source,context)=={"train":3,"val":3,"test":3}
+    Image.fromarray(slice_rgb(volume,1,"2d")).save(context/"images"/"val"/"study00000_0001.png")
+    with pytest.raises(ValueError,match="context channel mismatch"):
+        verify(source,context)

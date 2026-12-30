@@ -2,7 +2,7 @@
 import argparse,csv,json
 from pathlib import Path
 from PIL import Image
-from nodules.core import patient_split,window_hu,yolo_label
+from nodules.core import patient_split,slice_rgb,yolo_label
 from nodules.dicom_io import read_ct
 from nodules.lidc import read_annotations,CLASSES
 
@@ -12,6 +12,7 @@ def main():
     p.add_argument("output")
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--split-file",help="Frozen JSON mapping patient IDs to train/val/test")
+    p.add_argument("--input-mode",choices=["2d","2.5d"],default="2d")
     a=p.parse_args()
     rows=list(csv.DictReader(open(a.manifest)))
     patient_ids={r["patient_id"] for r in rows}
@@ -29,7 +30,7 @@ def main():
         boxes=read_annotations(row["xml_path"],z,spacing,series_uid=uid)
         for zi,slice_hu in enumerate(vol):
             name=f"study{i:05d}_{zi:04d}"
-            Image.fromarray(window_hu(slice_hu)).convert("RGB").save(root/"images"/split/(name+".png"))
+            Image.fromarray(slice_rgb(vol,zi,a.input_mode)).save(root/"images"/split/(name+".png"))
             h,w=slice_hu.shape
             labels=[yolo_label(b,w,h,CLASSES) for b in boxes if b.z==zi]
             (root/"labels"/split/(name+".txt")).write_text("\n".join(labels))

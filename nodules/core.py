@@ -44,6 +44,27 @@ def window_hu(volume, low=-1000., high=400.):
                             (high-low), 0, 1)*255).astype(np.uint8)
 
 
+def slice_rgb(volume, z, input_mode="2d"):
+    """Encode a center axial slice as RGB, or its previous/center/next neighbors.
+
+    Boundary slices repeat the nearest slice; no neighboring study is accessed.
+    Channels retain native axial spacing; boxes refer only to the center slice.
+    """
+    if not 0 <= z < len(volume):
+        raise IndexError("Slice index outside volume")
+    if input_mode == "2d":
+        return np.repeat(window_hu(volume[z])[..., None], 3, axis=-1)
+    if input_mode == "2.5d":
+        indices = (max(0, z-1), z, min(len(volume)-1, z+1))
+        return np.stack([window_hu(volume[i]) for i in indices], axis=-1)
+    raise ValueError(f"Unknown input mode: {input_mode}")
+
+
+def slice_bgr(volume, z, input_mode="2d"):
+    """Ultralytics ndarray input is BGR, unlike the RGB training PNG."""
+    return np.ascontiguousarray(slice_rgb(volume, z, input_mode)[..., ::-1])
+
+
 def group_boxes(boxes, spacing, max_gap_mm=3., max_distance_mm=6.,
                 min_slices=2, singleton_score=.8):
     """Greedy one-to-one linking between slices, using native physical spacing.
