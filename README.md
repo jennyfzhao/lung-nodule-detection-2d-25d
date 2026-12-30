@@ -6,7 +6,7 @@ A reproducible research prototype for chest CT nodule detection, cross-slice can
 
 ## Experiment history
 
-The real-data pilot on nine LIDC-IDRI patients is complete; a new 50-patient cohort has been selected but not yet downloaded or trained. Best validation mAP50 was 0.85606, but held-out test mAP50 was only 0.00191 (one test patient). The gap is a preliminary result, not evidence of clinical performance.
+The nine-patient real-data pilot is complete. An additional 50 patients were downloaded and audited; 40 passed the inclusion policy, yielding a frozen 49-patient expanded cohort (33 train / 8 validation / 8 new independent test). Expanded training is pending. Best validation mAP50 was 0.85606, but held-out test mAP50 was only 0.00191 (one test patient). The gap is a preliminary result, not evidence of clinical performance.
 
 - [Experiment log and original aggregate plots](experiments/README.md)
 - [Step-by-step reproducible procedure](docs/reproducibility.md)

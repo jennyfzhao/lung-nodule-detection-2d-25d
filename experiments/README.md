@@ -7,7 +7,8 @@ This is a chronological record of actual runs and planned work. Metrics are expl
 | [pilot-001](pilot-001-smoke/) | 2026-12-30 | Complete | One-epoch training smoke test | Pipeline worked; validation mAP50 = 0 |
 | [pilot-002](pilot-002-baseline/) | 2026-12-30 | Complete | 20-epoch YOLOv8n baseline | Best validation mAP50 = 0.85606 (epoch 13) |
 | [pilot-003](pilot-003-heldout/) | 2026-12-30 | Complete | Held-out pilot slice and lesion evaluation | Test mAP50 = 0.00191; 0/1 reference lesions matched |
-| [expansion-001](cohorts/expansion_selection.csv) | 2026-12-30 | Selected; download pending | 50 new uniquely matched CT series | 985 eligible patients; selection estimate 6.34 GB |
+| [expansion-001](cohorts/expansion_selection.csv) | 2026-12-30 | Downloaded; audited | 50 new uniquely matched CT series | 40 eligible; 10 need annotation review |
+| [expansion-002](cohorts/expanded_split.json) | 2026-12-30 | Split frozen; training pending | 49 total included patients; fresh validation and test | 33 train / 8 val / 8 test |
 
 ## Key finding
 
@@ -17,6 +18,7 @@ The high one-patient validation score did not generalize to the independent pilo
 
 ![Held-out slice precision-recall, original test run](pilot-003-heldout/BoxPR_curve.svg)
 
+- [Expanded cohort QC and inclusion decisions](../docs/expanded-cohort.md)
 - [Pilot results, limitations and interpretation](../docs/pilot-results.md)
 - [Reproducible procedure and next experiment](../docs/reproducibility.md)
 - [Machine-readable experiment index](index.csv)

@@ -34,3 +34,14 @@ def test_archive_allowlist(tmp_path):
     assert '/Users/' not in (dst/'args.yaml').read_text()
     with pytest.raises(FileExistsError):
         archive(src,dst)
+
+def test_expanded_frozen_split():
+    from freeze_expansion import freeze
+    pilot=[dict(patient_id="old",series_uid="old-series")]
+    expanded=[dict(patient_id=f"new{i}",series_uid=str(i)) for i in range(11)]
+    qc={r["patient_id"]:dict(series_uid=r["series_uid"],status="pass") for r in expanded}
+    qc["new10"]["status"]="review"
+    rows, split=freeze(pilot,expanded,qc,seed=42)
+    assert len(rows)==11 and split["old"]=="train" and "new10" not in split
+    assert list(split.values()).count("test")==2 and list(split.values()).count("val")==2
+    assert freeze(pilot,expanded,qc,seed=42)==(rows,split)

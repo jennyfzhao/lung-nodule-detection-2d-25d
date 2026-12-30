@@ -90,7 +90,7 @@ Use a new destination name per run. Only aggregate plot/metric files, sanitized 
 
 ## 7. Expansion experiment (current status)
 
-The [50-patient selection](../experiments/cohorts/expansion_selection.csv) is frozen; selection succeeded but data download is still pending. Reproduce selection using:
+The [50-patient selection](../experiments/cohorts/expansion_selection.csv) is frozen; all 50 downloads and the annotation audit have completed on the original machine. Reproduce selection using:
 
 ```bash
 conda activate idc-download
@@ -107,7 +107,23 @@ python select_cohort.py download \
   --destination data/dicom_expanded
 ```
 
-Next: audit decoded geometry and reference labels, review zero-consensus cases rather than declaring them negative, combine eligible cases, and freeze new train/validation/test membership **before training**. Keep the previously seen pilot test and validation cases out of the new independent test. Compare an all-slice baseline with a training-only sampling intervention using the same validation patients. Do not tune by inspecting new independent test results. No expanded-cohort performance is claimed.
+## 8. Reproduce expanded audit and split
+
+```bash
+conda activate lung-nodule
+python build_manifest.py --dicom data/dicom_expanded --annotations data/annotations \
+  --selection experiments/cohorts/expansion_selection.csv --output data/manifest_expanded.csv
+python audit_cohort.py --manifest data/manifest_expanded.csv --output data/expanded_qc.csv
+python freeze_expansion.py --pilot-manifest data/manifest_pilot.csv \
+  --expanded-manifest data/manifest_expanded.csv --qc data/expanded_qc.csv \
+  --output-dir data/expanded_cohort --seed 42
+python prepare.py data/expanded_cohort/manifest.csv data/yolo_expanded \
+  --split-file experiments/cohorts/expanded_split.json
+```
+
+Compare reproduced counts/split membership against the [audit](../experiments/cohorts/expansion_qc.csv) and [frozen split](../experiments/cohorts/expanded_split.json). The expected split is 33/8/8 patients, 8,000/1,947/1,683 slices. Nine prior pilot cases are assigned only to training; the fresh test and validation sets use newly eligible patients. Cases with unresolved reference marks or mismatches are excluded pending review; the selected cohort is not representative of all LIDC patients.
+
+Next, run a short training smoke test on the **expanded dataset**, then a comparable 20-epoch baseline initialized from the original pretrained weights. Use new run names. Inspect validation results only for selecting changes. The independent test remains locked. No expanded-cohort performance is claimed.
 
 ## Citation
 
