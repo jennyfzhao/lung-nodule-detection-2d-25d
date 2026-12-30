@@ -8,13 +8,17 @@ This is a chronological record of actual runs and planned work. Metrics are expl
 | [pilot-002](pilot-002-baseline/) | 2026-12-30 | Complete | 20-epoch YOLOv8n baseline | Best validation mAP50 = 0.85606 (epoch 13) |
 | [pilot-003](pilot-003-heldout/) | 2026-12-30 | Complete | Held-out pilot slice and lesion evaluation | Test mAP50 = 0.00191; 0/1 reference lesions matched |
 | [expansion-001](cohorts/expansion_selection.csv) | 2026-12-30 | Downloaded; audited | 50 new uniquely matched CT series | 40 eligible; 10 need annotation review |
-| [expansion-002](cohorts/expanded_split.json) | 2026-12-30 | Split frozen; training pending | 49 total included patients; fresh validation and test | 33 train / 8 val / 8 test |
+| [expansion-002](cohorts/expanded_split.json) | 2026-12-30 | Prepared; verified | 49 total included patients; fresh validation and test | 33 train / 8 val / 8 test |
+| [expansion-003](expansion-003-baseline/) | 2026-12-30 | Complete | Expanded all-slice 20-epoch baseline | Best selected validation mAP50–95 = 0.12936; test locked |
+| [expansion-004](expansion-004-sampling/) | 2026-12-30 | Dataset prepared; training pending | Train-only 25% positive resampling | Same 8,000 samples/epoch and held-out images |
 
-## Key finding
+## Key findings
 
-The high one-patient validation score did not generalize to the independent pilot test patient. The result motivates a larger cohort with more stable validation and a fresh independent test. The pilot test is now exploratory and must not be used for parameter tuning.
+The high one-patient validation score did not generalize to the independent pilot test patient. The result motivates a larger cohort with more stable validation and a fresh independent test. The pilot test is now exploratory and must not be used for parameter tuning. The expanded all-slice baseline achieved selected validation mAP50 = 0.23940 with 8 validation patients; its fresh test remains locked. The next experiment examines whether training-slice resampling improves validation detection.
 
 ![Validation training curves, original 20-epoch run](pilot-002-baseline/results.svg)
+
+![Expanded baseline training curves](expansion-003-baseline/results.svg)
 
 ![Held-out slice precision-recall, original test run](pilot-003-heldout/BoxPR_curve.svg)
 

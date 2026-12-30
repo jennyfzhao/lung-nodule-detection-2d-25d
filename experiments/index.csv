@@ -3,4 +3,6 @@ pilot-001,2026-12-30,complete,9,7,1,1,1,val,0,0,0,0,,,smoke test
 pilot-002,2026-12-30,complete,9,7,1,1,20,val,0.69211,0.77778,0.85606,0.49357,,,epoch 13 best validation
 pilot-003,2026-12-30,complete,9,7,1,1,,test,0.00161,0.2,0.00191,0.000316,0,1,best pilot checkpoint; grouped metrics separate from slice metrics
 expansion-001,2026-12-30,downloaded_audited,50,,,,,,,,,,,,"50 additional patients; 40 eligible, 10 review"
-expansion-002,2026-12-30,split_frozen_preparation_pending,49,33,8,8,,,,,,,,,9 pilot cases train only; 40 newly eligible; new independent test; no model trained
+expansion-002,2026-12-30,prepared_verified,49,33,8,8,,,,,,,,,9 pilot cases train only; 40 newly eligible; 11630 verified image-label pairs
+expansion-003,2026-12-30,complete,49,33,8,8,20,val,0.33451,0.24167,0.23940,0.12936,,,epoch 19 selected by validation mAP50-95; independent test locked
+expansion-004,2026-12-30,sampling_prepared_training_pending,49,33,8,8,,,,,,,,,25% training positive samples; fixed 8000 samples; val/test identical

@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "target_fraction": 0.25,
+  "source_train_images": 8000,
+  "source_positive": 471,
+  "source_negative": 7529,
+  "sampled_train_images": 8000,
+  "sampled_positive": 2000,
+  "sampled_negative": 6000,
+  "unique_train_sources": 6471,
+  "validation_images": 1947,
+  "test_images": 1683,
+  "sampling_manifest_sha256": "afcc14f74329285bab96e0a251df5b9919b4e2b084ffe8a55a3a4e772569997b",
+  "note": "Training-only resampling; frozen validation and test pairs unchanged. Treat linked files as read-only."
+}

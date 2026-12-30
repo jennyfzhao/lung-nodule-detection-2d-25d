@@ -45,3 +45,32 @@ def test_expanded_frozen_split():
     assert len(rows)==11 and split["old"]=="train" and "new10" not in split
     assert list(split.values()).count("test")==2 and list(split.values()).count("val")==2
     assert freeze(pilot,expanded,qc,seed=42)==(rows,split)
+
+def test_fixed_budget_sampling():
+    from balance_dataset import sample_training
+    pos=["p1","p2"]
+    neg=[f"n{i}" for i in range(8)]
+    a=sample_training(pos,neg,.4,42)
+    assert len(a)==10 and sum(x in pos for x in a)==4
+    assert set(pos).issubset(a) and len({x for x in a if x in neg})==6
+    assert a==sample_training(pos,neg,.4,42)
+    with pytest.raises(ValueError):
+        sample_training(pos,neg,.1,42)
+
+def test_balanced_dataset_preserves_holdouts(tmp_path):
+    from balance_dataset import build
+    import json
+    src=tmp_path/"src";dst=tmp_path/"balanced"
+    for part,n in [("train",8),("val",2),("test",2)]:
+        for sub in ["images","labels"]:
+            (src/sub/part).mkdir(parents=True)
+        for i in range(n):
+            (src/"images"/part/f"{i}.png").write_bytes(f"image {part} {i}".encode())
+            (src/"labels"/part/f"{i}.txt").write_text("0 .5 .5 .3 .3" if i==0 else "")
+    (src/"split.json").write_text(json.dumps({"a":"train","b":"val","c":"test"}))
+    summary=build(src,dst,.25,42)
+    assert summary["sampled_train_images"]==8 and summary["sampled_positive"]==2
+    for part in ["val","test"]:
+        for sub in ["images","labels"]:
+            assert {p.name:p.read_bytes() for p in (src/sub/part).iterdir()}=={p.name:p.read_bytes() for p in (dst/sub/part).iterdir()}
+    assert (src/"split.json").read_bytes()==(dst/"split.json").read_bytes()

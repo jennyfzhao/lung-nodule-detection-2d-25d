@@ -27,6 +27,6 @@ Combine the 40 eligible expansion cases with the nine eligible original pilot ca
 | Test | 8 | 1,683 | 66 | 67 |
 | Total | 49 | 11,630 | 640 | 666 |
 
-All 8 validation and all 8 test patients are new to the model; no previously seen pilot cases are in either held-out split. The operational reference-negative patient may occur in any partition. The split and counts were computed from actual DICOM/annotation QC, not from trained-model outputs. Dataset preparation and expanded model training are pending as of this record.
+All 8 validation and all 8 test patients are new to the model; no previously seen pilot cases are in either held-out split. The operational reference-negative patient may occur in any partition. The split and counts were computed from actual DICOM/annotation QC, not from trained-model outputs. Dataset preparation was subsequently verified: all 11,630 images had corresponding labels and counts matched this audit. The all-slice baseline is documented in [expansion-003](../experiments/expansion-003-baseline/).
 
 See [frozen split](../experiments/cohorts/expanded_split.json), [included series](../experiments/cohorts/expanded_included.csv), and [reproducible procedure](reproducibility.md).

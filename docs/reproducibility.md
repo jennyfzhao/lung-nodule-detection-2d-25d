@@ -123,7 +123,23 @@ python prepare.py data/expanded_cohort/manifest.csv data/yolo_expanded \
 
 Compare reproduced counts/split membership against the [audit](../experiments/cohorts/expansion_qc.csv) and [frozen split](../experiments/cohorts/expanded_split.json). The expected split is 33/8/8 patients, 8,000/1,947/1,683 slices. Nine prior pilot cases are assigned only to training; the fresh test and validation sets use newly eligible patients. Cases with unresolved reference marks or mismatches are excluded pending review; the selected cohort is not representative of all LIDC patients.
 
-Next, run a short training smoke test on the **expanded dataset**, then a comparable 20-epoch baseline initialized from the original pretrained weights. Use new run names. Inspect validation results only for selecting changes. The independent test remains locked. No expanded-cohort performance is claimed.
+## 9. Expanded all-slice baseline (completed)
+
+```bash
+python train.py data/yolo_expanded/data.yaml --device mps --epochs 20 --batch 4 --name expanded_baseline
+python archive_run.py runs/detect/runs/expanded_baseline experiments/repro-expanded-baseline
+```
+
+See the actual [baseline record](../experiments/expansion-003-baseline/). The original run did not perform a separate expanded smoke test. Inspect validation results only for selecting changes. The independent test remains locked.
+
+## 10. Fixed-budget training-slice resampling (prepared)
+
+```bash
+python balance_dataset.py data/yolo_expanded data/yolo_expanded_balanced --positive-fraction .25 --seed 42
+python train.py data/yolo_expanded_balanced/data.yaml --device mps --epochs 20 --batch 4 --name expanded_balanced
+```
+
+See [sampling protocol](../experiments/expansion-004-sampling/). Keep the patient split and held-out image/label pairs unchanged. Compare both models on validation only; select the final model and operating threshold before independent test evaluation. Archive the new run separately. Training/results are pending.
 
 ## Citation
 
