@@ -2,6 +2,8 @@
 
 ## Public app (no installation for visitors)
 
+**[Open the deployed public Streamlit app](https://jennyfzhao-lung-nodule-detection.streamlit.app/)** — no sign-in required. The app may take a moment to start after inactivity.
+
 The public Streamlit app (`public_app.py`) replays cropped screenshots of genuine frozen model outputs from validation study 02, shows alternate model/reference overlays, and presents the archived validation and independent test results. It does **not** run the model, accept uploads, collect medical data, or expose the checkpoint. The two recorded candidate views are not full CT volumes or new benchmarks. The source images are attributed in [the demonstration gallery](demo/).
 
 Deploy from [Streamlit Community Cloud](https://share.streamlit.io/) using the public repository `jennyfzhao/lung-nodule-detection-2d-25d`, branch `main`, and main file path `public_app.py`. No secrets or private-repository authorization are needed. See [official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
