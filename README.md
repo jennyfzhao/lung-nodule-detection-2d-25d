@@ -8,6 +8,14 @@ A reproducible, research-only pipeline for detecting lung nodule candidates in c
 
 [Original team report](docs/original-project/NoduleX_Report.pdf) · [Full research journey](docs/research-journey.md) · [Final test](experiments/final-holdout/) · [Reproduce the workflow](docs/reproducibility.md)
 
+## Interactive detector walkthrough
+
+[Watch the 34-second demonstration (MP4)](docs/demo/research-viewer-demo.mp4) · [Screenshots and data attribution](docs/demo/) · [Run locally](docs/local-viewer.md)
+
+![Actual frozen 2.5D model output with reader-consensus reference overlay](docs/demo/both.jpg)
+
+*Real validation study 02: the model candidate (amber) and reader-consensus reference box (green) on axial slice 68. The viewer allows candidate navigation and separate overlays. The source CT is public de-identified LIDC-IDRI data (CC BY 3.0; [citation and attribution](docs/demo/)). Research only, not a diagnostic tool.*
+
 ## Research question
 
 Can adjacent-slice anatomical context improve lung nodule detection compared with a single-slice detector, while controlling false detections per scan? To distinguish slice detection from downstream candidate utility, the project evaluates both slice-level average precision and grouped-lesion sensitivity.
@@ -129,7 +137,7 @@ The quick start does not require downloaded CT data or a trained model. The Stre
 
 **Try the trained detector locally:** If you have the prepared public validation CT data and original frozen checkpoint, run `python -m streamlit run research_app.py --server.address 127.0.0.1` in the ML environment. This interactive research-only viewer runs the actual 2.5D detector, displays grouped candidates on axial slices, and optionally overlays reader-consensus references. It does not accept personal scans or expose the independent test. See the [local viewer guide](docs/local-viewer.md).
 
-For the actual real-data experiment, obtain authorized de-identified data from [TCIA LIDC-IDRI](https://www.cancerimagingarchive.net/collection/lidc-idri/) and follow the [full reproduction guide](docs/reproducibility.md). The frozen split and cohort QC files use public dataset identifiers from IDC. Generated manifests with local paths, scans, annotations, model weights, private review records and candidate images remain local. Check the applicable dataset and upstream software/weight usage terms before redistribution. The final test result has already been recorded; do not use it for iterative tuning.
+For the actual real-data experiment, obtain authorized de-identified data from [TCIA LIDC-IDRI](https://www.cancerimagingarchive.net/collection/lidc-idri/) and follow the [full reproduction guide](docs/reproducibility.md). The frozen split and cohort QC files use public dataset identifiers from IDC. Generated manifests with local paths, raw scans and annotations, model weights, private review records and full candidate image exports remain local. The only CT visuals published here are limited, attributed viewer screenshots and a screenshot-based walkthrough. Check the applicable dataset and upstream software/weight usage terms before redistribution. The final test result has already been recorded; do not use it for iterative tuning.
 
 ## Limitations and next research directions
 

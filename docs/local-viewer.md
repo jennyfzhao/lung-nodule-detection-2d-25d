@@ -28,4 +28,4 @@ If you only want to try the UI without any CT data or ML checkpoint:
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Both apps run locally. Keep DICOMs, XML files, candidate images, and weights outside the public Git repository. Refer to the [reproduction guide](reproducibility.md) to prepare the public research data.
+Both apps run locally. Keep DICOMs, XML files, full candidate image exports, and weights outside the public Git repository. See the [captioned walkthrough and limited, attributed screenshots](demo/) for an example of actual validation model output. Refer to the [reproduction guide](reproducibility.md) to prepare the public research data.
