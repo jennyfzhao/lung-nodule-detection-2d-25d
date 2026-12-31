@@ -10,7 +10,9 @@ A reproducible, research-only pipeline for detecting lung nodule candidates in c
 
 ## Interactive detector walkthrough
 
-**Public portfolio app:** [Launch/deployment guide](docs/public-deployment.md) · **Local live CT upload:** [Run the frozen model on a public research scan](docs/public-deployment.md#local-live-ct-upload). The public app replays real archived model outputs; local live inference requires private weights and authorized public research data.
+**[Launch the interactive public demo](https://jennyfzhao-lung-nodule-detection.streamlit.app/)** — no installation or account required.
+
+**Public portfolio app:** [Deployment guide](docs/public-deployment.md) · **Local live CT upload:** [Run the frozen model on a public research scan](docs/public-deployment.md#local-live-ct-upload). The public app replays real archived model outputs; local live inference requires private weights and authorized public research data.
 
 [Watch the 34-second demonstration (MP4)](docs/demo/research-viewer-demo.mp4) · [Screenshots and data attribution](docs/demo/) · [Run locally](docs/local-viewer.md)
 
@@ -119,6 +121,7 @@ The small sample and approximate in-plane box measurements limit interpretation.
 | [experiments/](experiments/) | Original aggregate run metrics, configurations, plots, frozen cohorts and final holdout result |
 | [docs/](docs/) | Research journey, historical team report, reproducibility, quality control and future work |
 | [tests/](tests/) | Synthetic geometry, matching, split guards and archive integrity tests |
+| [public_app.py](public_app.py) · [live_app.py](live_app.py) | Public archived-output dashboard and private local CT upload/inference app |
 | [app.py](app.py) · [research_app.py](research_app.py) | Synthetic demo and local validation-only trained-detector viewer |
 | [final_holdout.py](final_holdout.py) | Checkpoint and threshold freeze, then guarded test inference |
 
