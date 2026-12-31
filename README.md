@@ -10,6 +10,8 @@ A reproducible, research-only pipeline for detecting lung nodule candidates in c
 
 ## Interactive detector walkthrough
 
+**Public portfolio app:** [Launch/deployment guide](docs/public-deployment.md) · **Local live CT upload:** [Run the frozen model on a public research scan](docs/public-deployment.md#local-live-ct-upload). The public app replays real archived model outputs; local live inference requires private weights and authorized public research data.
+
 [Watch the 34-second demonstration (MP4)](docs/demo/research-viewer-demo.mp4) · [Screenshots and data attribution](docs/demo/) · [Run locally](docs/local-viewer.md)
 
 ![Actual frozen 2.5D model output with reader-consensus reference overlay](docs/demo/both.jpg)
