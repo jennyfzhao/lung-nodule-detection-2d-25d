@@ -1,0 +1,80 @@
+{
+  "research_only": true,
+  "selected_model": "v24",
+  "comparator": "v1",
+  "confidence_threshold": 0.1,
+  "input_mode": "2.5d",
+  "imgsz": 640,
+  "inference_confidence_floor": 0.05,
+  "match_tolerance_mm": 5.0,
+  "test_scans": 25,
+  "artifact_sha256": {
+    "old_split": "15b85c45ec356068a7339accb98f451eb996b2e50377754f866a1986e4ba98b2",
+    "new_split": "f5f4fa445ccb4587379b65b773ffafa70b913690597e71cd182ad5057a4b70f1",
+    "validation": "66a642ede926991528c0c7e42b6079a8eb0a3514d31c088bb15107e8f5ac58d6",
+    "test_manifest": "58cbde5faf8ac9de9d82f614a1b1be494ca2347eb09b3135f3d99f832aa51e35",
+    "v1": "179d036a39ed0594259e331752363f0b1a9e15764e1d1bff971a5f706c7371d8",
+    "v24": "c899c3ad9d4d310e6c1c24f413b8aa514b8d5caac7e6f1e28712647707939431"
+  },
+  "validation_operating_points": {
+    "v1": {
+      "original_validation": {
+        "threshold": 0.1,
+        "tp": 10,
+        "fp": 10,
+        "fn": 3,
+        "sensitivity": 0.7692307692307693,
+        "precision": 0.5,
+        "fp_per_scan": 1.25
+      },
+      "fresh_validation": {
+        "threshold": 0.1,
+        "tp": 28,
+        "fp": 15,
+        "fn": 20,
+        "sensitivity": 0.5833333333333334,
+        "precision": 0.6511627906976745,
+        "fp_per_scan": 1.0
+      },
+      "combined_validation": {
+        "threshold": 0.1,
+        "tp": 38,
+        "fp": 25,
+        "fn": 23,
+        "sensitivity": 0.6229508196721312,
+        "precision": 0.6031746031746031,
+        "fp_per_scan": 1.0869565217391304
+      }
+    },
+    "v24": {
+      "original_validation": {
+        "threshold": 0.1,
+        "tp": 9,
+        "fp": 11,
+        "fn": 4,
+        "sensitivity": 0.6923076923076923,
+        "precision": 0.45,
+        "fp_per_scan": 1.375
+      },
+      "fresh_validation": {
+        "threshold": 0.1,
+        "tp": 33,
+        "fp": 16,
+        "fn": 15,
+        "sensitivity": 0.6875,
+        "precision": 0.673469387755102,
+        "fp_per_scan": 1.0666666666666667
+      },
+      "combined_validation": {
+        "threshold": 0.1,
+        "tp": 42,
+        "fp": 27,
+        "fn": 19,
+        "sensitivity": 0.6885245901639344,
+        "precision": 0.6086956521739131,
+        "fp_per_scan": 1.173913043478261
+      }
+    }
+  },
+  "rationale": "At 0.10 V2.4 matched 33/48 versus V1 28/48 fresh validation references and 42/61 versus 38/61 combined references, with 1.174 combined unmatched predictions per scan. Prioritize sensitivity; retain V1 at its original threshold as a prespecified same-cohort comparator. No new test predictions used."
+}

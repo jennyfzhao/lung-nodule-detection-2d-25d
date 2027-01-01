@@ -12,6 +12,7 @@ from .core import group_boxes, evaluate_studies
 from .dicom_io import read_ct
 from .lidc import read_annotations
 from final_holdout import verified_selection
+from archive_run import sha256
 
 MAX_ZIP = 200 * 1024**2
 MAX_EXPANDED = 400 * 1024**2
@@ -62,16 +63,39 @@ def guard_public_lidc_files(directory, forbidden):
         raise ValueError("Upload exactly one LIDC-IDRI research study")
 
 
-def run_upload(root, raw_zip, xml_bytes=None, *, device="cpu", predictor=None):
+def verified_upload_model(root, model):
+    root = Path(root)
+    old_split = root/"experiments/cohorts/expanded_split.json"
+    experiment = root/"experiments/v2-004-cohort-expansion"
+    new_split = experiment/"cohort-split.json"
+    selection_v24 = json.loads((experiment/"final-selection.json").read_text())
+    test = json.loads((experiment/"independent-test.json").read_text())
+    hashes = selection_v24["artifact_sha256"]
+    if test["selection"] != selection_v24 or sha256(experiment/"final-selection.json") != test["selection_sha256"]:
+        raise ValueError("Frozen selection fingerprint mismatch")
+    for path, key in ((old_split,"old_split"),(new_split,"new_split"),(experiment/"validation.json","validation")):
+        if sha256(path) != hashes[key]:
+            raise ValueError("Frozen cohort or validation fingerprint mismatch")
+    forbidden = {pid for path in (old_split,new_split) for pid,part in json.loads(path.read_text()).items() if part == "test"}
+    if model == "v1":
+        args = SimpleNamespace(selection=root/"experiments/final-selection.json", validation=root/"experiments/expansion-006-context/paired_validation_errors.json", split_file=old_split, run_root=root/"runs/detect/runs")
+        selection, weights = verified_selection(args)
+    elif model == "v24":
+        selection = selection_v24
+        weights = root/"runs/detect/runs/expanded_25d_v24/weights/best.pt"
+        if selection["selected_model"] != "v24" or (selection["confidence_threshold"],selection["inference_confidence_floor"],selection["match_tolerance_mm"],selection["imgsz"],selection["input_mode"]) != (.10,.05,5.,640,"2.5d"):
+            raise ValueError("Unexpected frozen configuration")
+    else:
+        raise ValueError("Unknown checkpoint")
+    if sha256(weights) != hashes[model]:
+        raise ValueError("Checkpoint fingerprint mismatch")
+    return selection, weights, forbidden
+
+
+def run_upload(root, raw_zip, xml_bytes=None, *, device="cpu", predictor=None, model="v24"):
     """Run the unchanged frozen detector; annotations, when supplied, are optional."""
     root = Path(root)
-    split_file = root/"experiments/cohorts/expanded_split.json"
-    args = SimpleNamespace(selection=root/"experiments/final-selection.json",
-        validation=root/"experiments/expansion-006-context/paired_validation_errors.json",
-        split_file=split_file, run_root=root/"runs/detect/runs")
-    selection, weights = verified_selection(args)
-    split = json.loads(split_file.read_text())
-    forbidden = {pid for pid, part in split.items() if part == "test"}
+    selection, weights, forbidden = verified_upload_model(root, model)
     with TemporaryDirectory(prefix="nodule-research-") as temp:
         directory = Path(temp)
         extract_ct_zip(raw_zip, directory)
@@ -101,4 +125,4 @@ def run_upload(root, raw_zip, xml_bytes=None, *, device="cpu", predictor=None):
             thresholds=(selection["confidence_threshold"],),
             tolerance_mm=selection["match_tolerance_mm"])[0]
         return {"volume": volume, "spacing": spacing, "findings": findings,
-                "references": refs, "metrics": metrics, "selection": selection}
+                "references": refs, "metrics": metrics, "selection": selection, "model": model}

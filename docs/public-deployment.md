@@ -4,7 +4,7 @@
 
 **[Open the deployed public Streamlit app](https://jennyfzhao-lung-nodule-detection.streamlit.app/)** — no sign-in required. The app may take a moment to start after inactivity.
 
-The public Streamlit app (`public_app.py`) replays cropped screenshots of genuine frozen model outputs from validation study 02, shows alternate model/reference overlays, and presents the archived validation and independent test results. It does **not** run the model, accept uploads, collect medical data, or expose the checkpoint. The two recorded candidate views are not full CT volumes or new benchmarks. The source images are attributed in [the demonstration gallery](demo/).
+The public Streamlit app (`public_app.py`) replays cropped screenshots of genuine historical V1 frozen model outputs from validation study 02, shows alternate model/reference overlays, and presents both historical results and the V2.4 paired independent test. It does **not** run the model, accept uploads, collect medical data, or expose the checkpoint. The two recorded candidate views are not full CT volumes or new benchmarks. The source images are attributed in [the demonstration gallery](demo/).
 
 Deploy from [Streamlit Community Cloud](https://share.streamlit.io/) using the public repository `jennyfzhao/lung-nodule-detection-2d-25d`, branch `main`, and main file path `public_app.py`. No secrets or private-repository authorization are needed. See [official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
@@ -17,7 +17,7 @@ python -m streamlit run public_app.py --server.address 127.0.0.1
 
 ## Local live CT upload
 
-For experimental inference on new public de-identified LIDC-IDRI series, use the training environment and the original local repository with the frozen checkpoint:
+For experimental inference on new public de-identified LIDC-IDRI series, use the training environment and the original local repository with the frozen checkpoint (V2.4 is the default; V1 is available as a comparison):
 
 ```bash
 conda activate lung-nodule
@@ -30,4 +30,4 @@ python -m streamlit run live_app.py --server.address 127.0.0.1
 4. Confirm the research-data restrictions, choose CPU or MPS, and run the detector. Review grouped candidates and separate model/reference boxes.
 5. With a valid XML, the app reports one-study exploratory matching metrics. Without XML it reports candidates only; no sensitivity or precision is inferred. The archived validation and independent test metrics remain separate and unchanged.
 
-The app verifies the original model checkpoint, split, and validation artifacts. It rejects known independent-test LIDC IDs and only accepts LIDC-style research identifiers; identifier checks are **not** a de-identification guarantee. Users must verify the source and upload no private data. Uploaded archive members are copied into a temporary directory and removed after each run; processed results remain in the local browser session until cleared. Do not deploy `live_app.py` to the public cloud or bind it to a public network interface. It is a research prototype, not a diagnostic system. Weights remain private.
+The app verifies the selected private checkpoint, both frozen splits, and validation artifact fingerprints. It rejects known independent-test LIDC IDs from either cohort and only accepts LIDC-style research identifiers; identifier checks are **not** a de-identification guarantee. Users must verify the source and upload no private data. Uploaded archive members are copied into a temporary directory and removed after each run; processed results remain in the local browser session until cleared. Do not deploy `live_app.py` to the public cloud or bind it to a public network interface. It is a research prototype, not a diagnostic system. Weights remain private.

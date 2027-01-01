@@ -16,6 +16,11 @@ This is a chronological record of actual runs and planned work. Metrics are expl
 
 | [expansion-007](final-holdout/) | 2026-12-30 | Complete | Frozen 2.5D independent test | 8/15 matched (53.33% sensitivity); 1.25 FP/scan |
 
+| [V2.1](v2-001-extended-training/) | 2026-12-31 | Complete | 50 epochs | 8/13 original validation references |
+| [V2.2](v2-002-higher-resolution/) | 2026-12-31 | Complete | 1024 px | 9/13 original validation references |
+| [V2.3](v2-003-yolov8s/) | 2026-12-31 | Complete | Larger model capacity | 9/13 original validation references |
+| [V2.4](v2-004-cohort-expansion/) | 2027-01-01 | Complete | 91 training patients; paired new independent test | 42/71 vs V1 39/71, 1.48 vs 1.52 FP/scan |
+
 See the [step-by-step research journey](../docs/research-journey.md) for the motivation, methods, measured results, and decision at each stage. For background, read the [original coauthored NoduleX report and attribution](../docs/original-project/).
 
 ## Key findings

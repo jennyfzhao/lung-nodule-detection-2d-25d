@@ -13,6 +13,7 @@ def main():
     p.add_argument("--seed",type=int,default=42)
     p.add_argument("--split-file",help="Frozen JSON mapping patient IDs to train/val/test")
     p.add_argument("--input-mode",choices=["2d","2.5d"],default="2d")
+    p.add_argument("--development-only",action="store_true",help="Skip test patients entirely when preparing YOLO images")
     a=p.parse_args()
     rows=list(csv.DictReader(open(a.manifest)))
     patient_ids={r["patient_id"] for r in rows}
@@ -21,11 +22,14 @@ def main():
         p.error("Split must match the manifest patients exactly and contain train, val, and test")
     root=Path(a.output).resolve()
     root.mkdir(parents=True,exist_ok=False)
-    for split in ("train","val","test"):
+    partitions = ("train","val") if a.development_only else ("train","val","test")
+    for split in partitions:
         for sub in ("images","labels"):
             (root/sub/split).mkdir(parents=True,exist_ok=True)
     for i,row in enumerate(rows):
         split=splits[row["patient_id"]]
+        if split not in partitions:
+            continue
         vol,spacing,z,uid=read_ct(row["dicom_dir"],row.get("series_uid") or None)
         boxes=read_annotations(row["xml_path"],z,spacing,series_uid=uid)
         for zi,slice_hu in enumerate(vol):
@@ -34,7 +38,8 @@ def main():
             h,w=slice_hu.shape
             labels=[yolo_label(b,w,h,CLASSES) for b in boxes if b.z==zi]
             (root/"labels"/split/(name+".txt")).write_text("\n".join(labels))
-    (root/"data.yaml").write_text(f'path: {json.dumps(str(root))}\ntrain: images/train\nval: images/val\ntest: images/test\nnames: ["nodule"]\n')
+    test_entry = "" if a.development_only else "test: images/test\n"
+    (root/"data.yaml").write_text(f'path: {json.dumps(str(root))}\ntrain: images/train\nval: images/val\n{test_entry}names: ["nodule"]\n')
     (root/"split.json").write_text(json.dumps(splits,indent=2))
 if __name__=="__main__":
     main()

@@ -1,0 +1,693 @@
+{
+  "partition": "validation only",
+  "input_mode": "2.5d",
+  "imgsz": 640,
+  "inference_confidence_floor": 0.05,
+  "match_tolerance_mm": 5,
+  "checkpoint_sha256": {
+    "v1": "179d036a39ed0594259e331752363f0b1a9e15764e1d1bff971a5f706c7371d8",
+    "v24": "c899c3ad9d4d310e6c1c24f413b8aa514b8d5caac7e6f1e28712647707939431"
+  },
+  "split_sha256": {
+    "v1": "15b85c45ec356068a7339accb98f451eb996b2e50377754f866a1986e4ba98b2",
+    "v24": "f5f4fa445ccb4587379b65b773ffafa70b913690597e71cd182ad5057a4b70f1"
+  },
+  "models": {
+    "v1": {
+      "original_validation": {
+        "scans": 8,
+        "reference_lesions": 13,
+        "operating_points": [
+          {
+            "threshold": 0.1,
+            "tp": 10,
+            "fp": 10,
+            "fn": 3,
+            "sensitivity": 0.7692307692307693,
+            "precision": 0.5,
+            "fp_per_scan": 1.25
+          },
+          {
+            "threshold": 0.25,
+            "tp": 6,
+            "fp": 5,
+            "fn": 7,
+            "sensitivity": 0.46153846153846156,
+            "precision": 0.5454545454545454,
+            "fp_per_scan": 0.625
+          },
+          {
+            "threshold": 0.5,
+            "tp": 4,
+            "fp": 2,
+            "fn": 9,
+            "sensitivity": 0.3076923076923077,
+            "precision": 0.6666666666666666,
+            "fp_per_scan": 0.25
+          },
+          {
+            "threshold": 0.75,
+            "tp": 3,
+            "fp": 0,
+            "fn": 10,
+            "sensitivity": 0.23076923076923078,
+            "precision": 1.0,
+            "fp_per_scan": 0.0
+          }
+        ],
+        "size_strata": {
+          "0.1": {
+            "<6 mm": {
+              "matched": 1,
+              "missed": 1,
+              "sensitivity": 0.5
+            },
+            "6\u2013<10 mm": {
+              "matched": 5,
+              "missed": 0,
+              "sensitivity": 1.0
+            },
+            ">=10 mm": {
+              "matched": 4,
+              "missed": 2,
+              "sensitivity": 0.6666666666666666
+            }
+          },
+          "0.25": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 2,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 3,
+              "missed": 2,
+              "sensitivity": 0.6
+            },
+            ">=10 mm": {
+              "matched": 3,
+              "missed": 3,
+              "sensitivity": 0.5
+            }
+          },
+          "0.5": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 2,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 2,
+              "missed": 3,
+              "sensitivity": 0.4
+            },
+            ">=10 mm": {
+              "matched": 2,
+              "missed": 4,
+              "sensitivity": 0.3333333333333333
+            }
+          },
+          "0.75": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 2,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 2,
+              "missed": 3,
+              "sensitivity": 0.4
+            },
+            ">=10 mm": {
+              "matched": 1,
+              "missed": 5,
+              "sensitivity": 0.16666666666666666
+            }
+          }
+        }
+      },
+      "fresh_validation": {
+        "scans": 15,
+        "reference_lesions": 48,
+        "operating_points": [
+          {
+            "threshold": 0.1,
+            "tp": 28,
+            "fp": 15,
+            "fn": 20,
+            "sensitivity": 0.5833333333333334,
+            "precision": 0.6511627906976745,
+            "fp_per_scan": 1.0
+          },
+          {
+            "threshold": 0.25,
+            "tp": 18,
+            "fp": 7,
+            "fn": 30,
+            "sensitivity": 0.375,
+            "precision": 0.72,
+            "fp_per_scan": 0.4666666666666667
+          },
+          {
+            "threshold": 0.5,
+            "tp": 13,
+            "fp": 1,
+            "fn": 35,
+            "sensitivity": 0.2708333333333333,
+            "precision": 0.9285714285714286,
+            "fp_per_scan": 0.06666666666666667
+          },
+          {
+            "threshold": 0.75,
+            "tp": 10,
+            "fp": 1,
+            "fn": 38,
+            "sensitivity": 0.20833333333333334,
+            "precision": 0.9090909090909091,
+            "fp_per_scan": 0.06666666666666667
+          }
+        ],
+        "size_strata": {
+          "0.1": {
+            "<6 mm": {
+              "matched": 3,
+              "missed": 2,
+              "sensitivity": 0.6
+            },
+            "6\u2013<10 mm": {
+              "matched": 15,
+              "missed": 11,
+              "sensitivity": 0.5769230769230769
+            },
+            ">=10 mm": {
+              "matched": 10,
+              "missed": 7,
+              "sensitivity": 0.5882352941176471
+            }
+          },
+          "0.25": {
+            "<6 mm": {
+              "matched": 1,
+              "missed": 4,
+              "sensitivity": 0.2
+            },
+            "6\u2013<10 mm": {
+              "matched": 9,
+              "missed": 17,
+              "sensitivity": 0.34615384615384615
+            },
+            ">=10 mm": {
+              "matched": 8,
+              "missed": 9,
+              "sensitivity": 0.47058823529411764
+            }
+          },
+          "0.5": {
+            "<6 mm": {
+              "matched": 1,
+              "missed": 4,
+              "sensitivity": 0.2
+            },
+            "6\u2013<10 mm": {
+              "matched": 5,
+              "missed": 21,
+              "sensitivity": 0.19230769230769232
+            },
+            ">=10 mm": {
+              "matched": 7,
+              "missed": 10,
+              "sensitivity": 0.4117647058823529
+            }
+          },
+          "0.75": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 5,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 3,
+              "missed": 23,
+              "sensitivity": 0.11538461538461539
+            },
+            ">=10 mm": {
+              "matched": 7,
+              "missed": 10,
+              "sensitivity": 0.4117647058823529
+            }
+          }
+        }
+      },
+      "combined_validation": {
+        "scans": 23,
+        "reference_lesions": 61,
+        "operating_points": [
+          {
+            "threshold": 0.1,
+            "tp": 38,
+            "fp": 25,
+            "fn": 23,
+            "sensitivity": 0.6229508196721312,
+            "precision": 0.6031746031746031,
+            "fp_per_scan": 1.0869565217391304
+          },
+          {
+            "threshold": 0.25,
+            "tp": 24,
+            "fp": 12,
+            "fn": 37,
+            "sensitivity": 0.39344262295081966,
+            "precision": 0.6666666666666666,
+            "fp_per_scan": 0.5217391304347826
+          },
+          {
+            "threshold": 0.5,
+            "tp": 17,
+            "fp": 3,
+            "fn": 44,
+            "sensitivity": 0.2786885245901639,
+            "precision": 0.85,
+            "fp_per_scan": 0.13043478260869565
+          },
+          {
+            "threshold": 0.75,
+            "tp": 13,
+            "fp": 1,
+            "fn": 48,
+            "sensitivity": 0.21311475409836064,
+            "precision": 0.9285714285714286,
+            "fp_per_scan": 0.043478260869565216
+          }
+        ],
+        "size_strata": {
+          "0.1": {
+            "<6 mm": {
+              "matched": 4,
+              "missed": 3,
+              "sensitivity": 0.5714285714285714
+            },
+            "6\u2013<10 mm": {
+              "matched": 20,
+              "missed": 11,
+              "sensitivity": 0.6451612903225806
+            },
+            ">=10 mm": {
+              "matched": 14,
+              "missed": 9,
+              "sensitivity": 0.6086956521739131
+            }
+          },
+          "0.25": {
+            "<6 mm": {
+              "matched": 1,
+              "missed": 6,
+              "sensitivity": 0.14285714285714285
+            },
+            "6\u2013<10 mm": {
+              "matched": 12,
+              "missed": 19,
+              "sensitivity": 0.3870967741935484
+            },
+            ">=10 mm": {
+              "matched": 11,
+              "missed": 12,
+              "sensitivity": 0.4782608695652174
+            }
+          },
+          "0.5": {
+            "<6 mm": {
+              "matched": 1,
+              "missed": 6,
+              "sensitivity": 0.14285714285714285
+            },
+            "6\u2013<10 mm": {
+              "matched": 7,
+              "missed": 24,
+              "sensitivity": 0.22580645161290322
+            },
+            ">=10 mm": {
+              "matched": 9,
+              "missed": 14,
+              "sensitivity": 0.391304347826087
+            }
+          },
+          "0.75": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 7,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 5,
+              "missed": 26,
+              "sensitivity": 0.16129032258064516
+            },
+            ">=10 mm": {
+              "matched": 8,
+              "missed": 15,
+              "sensitivity": 0.34782608695652173
+            }
+          }
+        }
+      }
+    },
+    "v24": {
+      "original_validation": {
+        "scans": 8,
+        "reference_lesions": 13,
+        "operating_points": [
+          {
+            "threshold": 0.1,
+            "tp": 9,
+            "fp": 11,
+            "fn": 4,
+            "sensitivity": 0.6923076923076923,
+            "precision": 0.45,
+            "fp_per_scan": 1.375
+          },
+          {
+            "threshold": 0.25,
+            "tp": 9,
+            "fp": 6,
+            "fn": 4,
+            "sensitivity": 0.6923076923076923,
+            "precision": 0.6,
+            "fp_per_scan": 0.75
+          },
+          {
+            "threshold": 0.5,
+            "tp": 5,
+            "fp": 2,
+            "fn": 8,
+            "sensitivity": 0.38461538461538464,
+            "precision": 0.7142857142857143,
+            "fp_per_scan": 0.25
+          },
+          {
+            "threshold": 0.75,
+            "tp": 4,
+            "fp": 1,
+            "fn": 9,
+            "sensitivity": 0.3076923076923077,
+            "precision": 0.8,
+            "fp_per_scan": 0.125
+          }
+        ],
+        "size_strata": {
+          "0.1": {
+            "<6 mm": {
+              "matched": 1,
+              "missed": 1,
+              "sensitivity": 0.5
+            },
+            "6\u2013<10 mm": {
+              "matched": 5,
+              "missed": 0,
+              "sensitivity": 1.0
+            },
+            ">=10 mm": {
+              "matched": 3,
+              "missed": 3,
+              "sensitivity": 0.5
+            }
+          },
+          "0.25": {
+            "<6 mm": {
+              "matched": 1,
+              "missed": 1,
+              "sensitivity": 0.5
+            },
+            "6\u2013<10 mm": {
+              "matched": 5,
+              "missed": 0,
+              "sensitivity": 1.0
+            },
+            ">=10 mm": {
+              "matched": 3,
+              "missed": 3,
+              "sensitivity": 0.5
+            }
+          },
+          "0.5": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 2,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 4,
+              "missed": 1,
+              "sensitivity": 0.8
+            },
+            ">=10 mm": {
+              "matched": 1,
+              "missed": 5,
+              "sensitivity": 0.16666666666666666
+            }
+          },
+          "0.75": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 2,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 3,
+              "missed": 2,
+              "sensitivity": 0.6
+            },
+            ">=10 mm": {
+              "matched": 1,
+              "missed": 5,
+              "sensitivity": 0.16666666666666666
+            }
+          }
+        }
+      },
+      "fresh_validation": {
+        "scans": 15,
+        "reference_lesions": 48,
+        "operating_points": [
+          {
+            "threshold": 0.1,
+            "tp": 33,
+            "fp": 16,
+            "fn": 15,
+            "sensitivity": 0.6875,
+            "precision": 0.673469387755102,
+            "fp_per_scan": 1.0666666666666667
+          },
+          {
+            "threshold": 0.25,
+            "tp": 29,
+            "fp": 10,
+            "fn": 19,
+            "sensitivity": 0.6041666666666666,
+            "precision": 0.7435897435897436,
+            "fp_per_scan": 0.6666666666666666
+          },
+          {
+            "threshold": 0.5,
+            "tp": 20,
+            "fp": 5,
+            "fn": 28,
+            "sensitivity": 0.4166666666666667,
+            "precision": 0.8,
+            "fp_per_scan": 0.3333333333333333
+          },
+          {
+            "threshold": 0.75,
+            "tp": 12,
+            "fp": 1,
+            "fn": 36,
+            "sensitivity": 0.25,
+            "precision": 0.9230769230769231,
+            "fp_per_scan": 0.06666666666666667
+          }
+        ],
+        "size_strata": {
+          "0.1": {
+            "<6 mm": {
+              "matched": 3,
+              "missed": 2,
+              "sensitivity": 0.6
+            },
+            "6\u2013<10 mm": {
+              "matched": 17,
+              "missed": 9,
+              "sensitivity": 0.6538461538461539
+            },
+            ">=10 mm": {
+              "matched": 13,
+              "missed": 4,
+              "sensitivity": 0.7647058823529411
+            }
+          },
+          "0.25": {
+            "<6 mm": {
+              "matched": 2,
+              "missed": 3,
+              "sensitivity": 0.4
+            },
+            "6\u2013<10 mm": {
+              "matched": 15,
+              "missed": 11,
+              "sensitivity": 0.5769230769230769
+            },
+            ">=10 mm": {
+              "matched": 12,
+              "missed": 5,
+              "sensitivity": 0.7058823529411765
+            }
+          },
+          "0.5": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 5,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 10,
+              "missed": 16,
+              "sensitivity": 0.38461538461538464
+            },
+            ">=10 mm": {
+              "matched": 10,
+              "missed": 7,
+              "sensitivity": 0.5882352941176471
+            }
+          },
+          "0.75": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 5,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 4,
+              "missed": 22,
+              "sensitivity": 0.15384615384615385
+            },
+            ">=10 mm": {
+              "matched": 8,
+              "missed": 9,
+              "sensitivity": 0.47058823529411764
+            }
+          }
+        }
+      },
+      "combined_validation": {
+        "scans": 23,
+        "reference_lesions": 61,
+        "operating_points": [
+          {
+            "threshold": 0.1,
+            "tp": 42,
+            "fp": 27,
+            "fn": 19,
+            "sensitivity": 0.6885245901639344,
+            "precision": 0.6086956521739131,
+            "fp_per_scan": 1.173913043478261
+          },
+          {
+            "threshold": 0.25,
+            "tp": 38,
+            "fp": 16,
+            "fn": 23,
+            "sensitivity": 0.6229508196721312,
+            "precision": 0.7037037037037037,
+            "fp_per_scan": 0.6956521739130435
+          },
+          {
+            "threshold": 0.5,
+            "tp": 25,
+            "fp": 7,
+            "fn": 36,
+            "sensitivity": 0.4098360655737705,
+            "precision": 0.78125,
+            "fp_per_scan": 0.30434782608695654
+          },
+          {
+            "threshold": 0.75,
+            "tp": 16,
+            "fp": 2,
+            "fn": 45,
+            "sensitivity": 0.26229508196721313,
+            "precision": 0.8888888888888888,
+            "fp_per_scan": 0.08695652173913043
+          }
+        ],
+        "size_strata": {
+          "0.1": {
+            "<6 mm": {
+              "matched": 4,
+              "missed": 3,
+              "sensitivity": 0.5714285714285714
+            },
+            "6\u2013<10 mm": {
+              "matched": 22,
+              "missed": 9,
+              "sensitivity": 0.7096774193548387
+            },
+            ">=10 mm": {
+              "matched": 16,
+              "missed": 7,
+              "sensitivity": 0.6956521739130435
+            }
+          },
+          "0.25": {
+            "<6 mm": {
+              "matched": 3,
+              "missed": 4,
+              "sensitivity": 0.42857142857142855
+            },
+            "6\u2013<10 mm": {
+              "matched": 20,
+              "missed": 11,
+              "sensitivity": 0.6451612903225806
+            },
+            ">=10 mm": {
+              "matched": 15,
+              "missed": 8,
+              "sensitivity": 0.6521739130434783
+            }
+          },
+          "0.5": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 7,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 14,
+              "missed": 17,
+              "sensitivity": 0.45161290322580644
+            },
+            ">=10 mm": {
+              "matched": 11,
+              "missed": 12,
+              "sensitivity": 0.4782608695652174
+            }
+          },
+          "0.75": {
+            "<6 mm": {
+              "matched": 0,
+              "missed": 7,
+              "sensitivity": 0.0
+            },
+            "6\u2013<10 mm": {
+              "matched": 7,
+              "missed": 24,
+              "sensitivity": 0.22580645161290322
+            },
+            ">=10 mm": {
+              "matched": 9,
+              "missed": 14,
+              "sensitivity": 0.391304347826087
+            }
+          }
+        }
+      }
+    }
+  }
+}

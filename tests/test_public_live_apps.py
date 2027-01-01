@@ -26,6 +26,7 @@ def test_public_app_has_no_upload_and_renders_actual_replay():
     at=AppTest.from_file(str(ROOT/"public_app.py"), default_timeout=20).run()
     assert not at.exception
     assert not at.get("file_uploader")
+    assert any("59.2%" in m.value for m in at.metric)
     assert at.radio[0].value.startswith("Candidate 1")
     at.radio[1].set_value("Model only").run()
     assert not at.exception

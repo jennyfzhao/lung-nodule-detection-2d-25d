@@ -10,17 +10,18 @@ st.set_page_config(page_title="Lung nodule | Local research upload", layout="wid
 st.title("Lung nodule detection — local research upload")
 st.warning("Research and education only. Not for diagnosis, treatment, or patient care. Use only public, de-identified LIDC-IDRI studies. Never upload personal medical scans. This viewer is intended to run on localhost.")
 st.caption("Frozen 2.5D YOLOv8n · confidence floor 0.05 · grouped threshold 0.10 · reference match radius 5 mm")
-weights = ROOT/"runs/detect/runs/expanded_25d/weights/best.pt"
-if not weights.is_file():
-    st.error("The private frozen checkpoint is not available on this machine. See docs/public-deployment.md.")
-    st.stop()
 with st.sidebar:
     st.header("Research data")
+    model = st.selectbox("Frozen model", ["v24", "v1"], format_func=lambda x: {"v24":"V2.4 · 91 training patients", "v1":"V1 · 33 training patients"}[x])
+    run = "expanded_25d_v24" if model == "v24" else "expanded_25d"
+    weights = ROOT/"runs/detect/runs"/run/"weights/best.pt"
+    if not weights.is_file():
+        st.error("The selected private checkpoint is not available. See docs/public-deployment.md.")
     ct = st.file_uploader("One public LIDC-IDRI CT series (ZIP)", type=["zip"])
     xml = st.file_uploader("Optional matching LIDC XML annotation", type=["xml"])
     device = st.selectbox("Device", ["cpu", "mps"])
     confirmed = st.checkbox("I verified these files come from the public de-identified LIDC-IDRI research collection, contain no personal or identifiable data, and are not from the locked test partition.")
-    go = st.button("Run frozen 2.5D detector", type="primary", disabled=not (ct and confirmed))
+    go = st.button("Run frozen 2.5D detector", type="primary", disabled=not (ct and confirmed and weights.is_file()))
     if st.button("Clear previous results"):
         st.session_state.pop("upload_result", None)
         st.rerun()
@@ -30,7 +31,7 @@ if go:
     st.session_state.pop("upload_slice", None)
     try:
         with st.spinner("Reading the CT series and running frozen model inference. This may take several minutes."):
-            st.session_state["upload_result"] = run_upload(ROOT, ct.getvalue(), xml.getvalue() if xml else None, device=device)
+            st.session_state["upload_result"] = run_upload(ROOT, ct.getvalue(), xml.getvalue() if xml else None, device=device, model=model)
     except (OSError, ValueError, KeyError, RuntimeError, IndexError) as exc:
         st.error(f"Research inference could not complete ({type(exc).__name__}). Check archive format, public study identity, optional XML series match, checkpoint, and device.")
     except Exception:
@@ -38,7 +39,7 @@ if go:
 
 result = st.session_state.get("upload_result")
 if result is not None:
-    st.info("Displayed results are from the last completed run. Run again after changing uploaded files.")
+    st.info(f"Displayed results are from the last completed {result['model'].upper()} run. Run again after changing uploaded files or model.")
     vol, findings, refs = result["volume"], result["findings"], result["references"]
     a,b,c = st.columns(3)
     a.metric("Axial slices", len(vol)); b.metric("Grouped candidates", len(findings)); c.metric("Frozen threshold", "0.10")
@@ -71,7 +72,10 @@ else:
     st.info("Upload one ZIP of axial DICOM slices from a public LIDC-IDRI study. Optionally provide its matching reader-annotation XML. Click Run frozen 2.5D detector.")
 
 st.divider()
-st.subheader("Previously recorded research benchmarks")
+st.subheader("New independent paired test — 25 studies")
+paired=json.loads((ROOT/"experiments/v2-004-cohort-expansion/independent-test.json").read_text())
+st.dataframe([{"Model":label,"Studies":25,"Matched":m["tp"],"Missed":m["fn"],"Sensitivity":f'{m["sensitivity"]:.1%}',"Precision":f'{m["precision"]:.1%}',"FP/scan":m["fp_per_scan"]} for label,key in [("V1","v1"),("V2.4","v24")] for m in [paired["models"][key]["metrics"]]],hide_index=True)
+st.subheader("Historical V1 benchmarks")
 val=json.loads((ROOT/"experiments/final-selection.json").read_text())["validation_operating_point"]
 test=json.loads((ROOT/"experiments/final-holdout/test_results.json").read_text())["metrics"]
 st.dataframe([{"Partition":label,"Studies":8,"Matched":m["tp"],"Missed":m["fn"],"Sensitivity":f'{m["sensitivity"]:.1%}',"Precision":f'{m["precision"]:.1%}',"Unmatched predictions / scan":m["fp_per_scan"]} for label,m in [("Validation",val),("Independent test",test)]],hide_index=True)

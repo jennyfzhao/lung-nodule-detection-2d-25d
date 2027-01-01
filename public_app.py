@@ -11,7 +11,7 @@ st.caption("Jenny Zhao · Biomedical ML research · 2D versus adjacent-slice 2.5
 st.warning("Research prototype only — not a diagnostic or clinical tool. This public app replays archived outputs; it does not run inference or accept scans.")
 explore, results, methods = st.tabs(["Explore detector results", "Validation & independent test", "Methods & reproduce"])
 with explore:
-    st.subheader("Real model output · validation study 02")
+    st.subheader("Historical V1 model output · validation study 02")
     a,b,c = st.columns(3)
     a.metric("Axial slices in study",109); b.metric("Grouped candidates",3); c.metric("Frozen threshold","0.10")
     left,right=st.columns([3,2])
@@ -37,7 +37,26 @@ with explore:
     with st.expander("Watch the captioned research walkthrough"):
         st.video(str(DEMO/"research-viewer-demo.mp4"))
 with results:
-    st.subheader("Frozen 2.5D model evaluation")
+    st.subheader("V2.4 · new independent paired test")
+    experiment=ROOT/"experiments/v2-004-cohort-expansion"
+    paired=json.loads((experiment/"independent-test.json").read_text())
+    validation=json.loads((experiment/"validation.json").read_text())
+    v1,v24=(paired["models"][k]["metrics"] for k in ("v1","v24"))
+    a,b,c=st.columns(3)
+    a.metric("V2.4 sensitivity",f'{v24["sensitivity"]:.1%}',f'{(v24["sensitivity"]-v1["sensitivity"])*100:+.2f} pp vs V1')
+    b.metric("V2.4 precision",f'{v24["precision"]:.1%}')
+    c.metric("V2.4 unmatched predictions / scan",f'{v24["fp_per_scan"]:.2f}')
+    st.caption("Same 25 new test studies, 71 reference lesions, both checkpoints and threshold 0.10 frozen before testing.")
+    st.dataframe([{"Model":label,"Matched":m["tp"],"Missed":m["fn"],"Unmatched predictions":m["fp"],"Sensitivity":f'{m["sensitivity"]:.1%}',"Precision":f'{m["precision"]:.1%}',"FP/scan":m["fp_per_scan"]} for label,m in [("V1",v1),("V2.4",v24)]],hide_index=True)
+    st.subheader("Sensitivity by reference size")
+    st.bar_chart([{"Diameter":k,"V1":paired["models"]["v1"]["size_strata"][k]["sensitivity"],"V2.4":paired["models"]["v24"]["size_strata"][k]["sensitivity"]} for k in ("<6 mm","6–<10 mm",">=10 mm")],x="Diameter",y=["V1","V2.4"],stack=False)
+    st.dataframe([{"Approximate diameter":k,"V1 matched":f'{x["matched"]}/{x["matched"]+x["missed"]}',"V2.4 matched":f'{y["matched"]}/{y["matched"]+y["missed"]}'} for k in paired["models"]["v1"]["size_strata"] for x,y in [(paired["models"]["v1"]["size_strata"][k],paired["models"]["v24"]["size_strata"][k])]],hide_index=True)
+    st.info("Modest descriptive improvement; the larger-nodule stratum declined. V2.4 missed 29 of 71 reference lesions. No statistical significance or clinical validity established.")
+    st.subheader("Paired validation and research decisions")
+    st.dataframe([{"Cohort":part.replace("_"," "),"Model":name.upper(),"Matched":f'{m["tp"]}/{m["tp"]+m["fn"]}',"Sensitivity":f'{m["sensitivity"]:.1%}',"FP/scan":round(m["fp_per_scan"],3)} for part in ("original_validation","fresh_validation","combined_validation") for name in ("v1","v24") for m in [validation["models"][name][part]["operating_points"][0]]],hide_index=True)
+    st.caption("The 50-epoch, higher-resolution, and larger-architecture follow-ups did not improve the original low-threshold operating point. Increasing training from 33 to 91 patients was the selected follow-up.")
+    st.divider()
+    st.subheader("Historical V1 · original 8-patient test")
     selection=json.loads((ROOT/"experiments/final-selection.json").read_text())
     test=json.loads((ROOT/"experiments/final-holdout/test_results.json").read_text())
     val=selection["validation_operating_point"]
@@ -52,7 +71,8 @@ with results:
     st.info("The independent test missed seven of 15 references. Small sample size and the generalization gap mean these results are exploratory, not clinical.")
 with methods:
     st.subheader("Study workflow")
-    st.markdown("49 public LIDC-IDRI subjects → patient-level split (33 train / 8 validation / 8 test) → compare 2D and 2.5D models → freeze model and threshold → independent test.")
+    st.markdown("V1: 49 public LIDC-IDRI subjects → patient-level split (33 train / 8 validation / 8 test) → compare 2D and 2.5D models → freeze model and threshold → independent test.")
+    st.markdown("V2.4: 120 additional acquisitions → 98 eligible → 91 train / 23 validation / 25 new test (original test excluded). Both checkpoints evaluated on the same new test after validation selection.")
     st.image(str(ROOT/"docs/figures/context-input.svg"))
     st.markdown("**Live detector:** The separate local application accepts authorized public research CT series and optional matching XML annotations. It runs the private frozen checkpoint and keeps files on the local machine. The public app intentionally has no CT upload or checkpoint.")
     st.link_button("GitHub repository", "https://github.com/jennyfzhao/lung-nodule-detection-2d-25d")

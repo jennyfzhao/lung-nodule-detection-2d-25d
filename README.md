@@ -18,15 +18,35 @@ A reproducible, research-only pipeline for detecting lung nodule candidates in c
 
 ![Actual frozen 2.5D model output with reader-consensus reference overlay](docs/demo/both.jpg)
 
-*Real validation study 02: the model candidate (amber) and reader-consensus reference box (green) on axial slice 68. The viewer allows candidate navigation and separate overlays. The source CT is public de-identified LIDC-IDRI data (CC BY 3.0; [citation and attribution](docs/demo/)). Research only, not a diagnostic tool.*
+*Historical V1 replay, real validation study 02: the model candidate (amber) and reader-consensus reference box (green) on axial slice 68. The viewer allows candidate navigation and separate overlays. The source CT is public de-identified LIDC-IDRI data (CC BY 3.0; [citation and attribution](docs/demo/)). Research only, not a diagnostic tool.*
 
 ## Research question
 
 Can adjacent-slice anatomical context improve lung nodule detection compared with a single-slice detector, while controlling false detections per scan? To distinguish slice detection from downstream candidate utility, the project evaluates both slice-level average precision and grouped-lesion sensitivity.
 
-## Results at a glance
+## Latest result — V2.4 paired independent test
 
-The final 2.5D checkpoint and confidence threshold (0.10) were selected using validation data before evaluating the eight independent test patients. On held-out test, the detector matched **8 of 15 grouped reference lesions (53.3% sensitivity)** with **1.25 unmatched predictions per scan**.
+**Expanding training from 33 to 91 patients improved observed lesion sensitivity on the same 25 new test patients from 54.93% (V1) to 59.15% (V2.4).** Both checkpoints and threshold 0.10 were frozen before the new test.
+
+| Independent test (25 patients, 71 references) | V1 | V2.4 |
+|---|---:|---:|
+| Matched / missed | 39 / 32 | 42 / 29 |
+| Sensitivity | 54.93% | 59.15% |
+| Precision | 50.65% | 53.16% |
+| Unmatched predictions per scan | 1.52 | 1.48 |
+
+Small-reference detection improved (3/9 to 6/9 below 6 mm), while ≥10 mm detection declined (17/29 to 14/29). These are descriptive, exploratory results, not proven statistical improvement or clinical validation. See the [V2 research and independent test record](experiments/v2-004-cohort-expansion/).
+
+| Follow-up experiment | Result |
+|---|---|
+| [V2.1: 50 epochs](experiments/v2-001-extended-training/) | 8/13 original validation references |
+| [V2.2: 1024 px](experiments/v2-002-higher-resolution/) | 9/13 original validation references |
+| [V2.3: YOLOv8s](experiments/v2-003-yolov8s/) | 9/13 original validation references |
+| [V2.4: 91 train patients](experiments/v2-004-cohort-expansion/) | 33/48 fresh validation references vs V1 28/48; then paired independent test above |
+
+## Historical V1 results at a glance
+
+The original V1 2.5D checkpoint and confidence threshold (0.10) were selected using validation data before evaluating the eight independent test patients. On held-out test, the detector matched **8 of 15 grouped reference lesions (53.3% sensitivity)** with **1.25 unmatched predictions per scan**.
 
 | Grouped-lesion metric | Validation (8 patients) | Independent test (8 patients) |
 |---|---:|---:|
