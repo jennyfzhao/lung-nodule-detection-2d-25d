@@ -20,3 +20,6 @@ outputs/
 *.ckpt
 *.nii
 *.nii.gz
+
+# Private Streamlit connection secrets
+.streamlit/secrets.toml

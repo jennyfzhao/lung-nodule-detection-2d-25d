@@ -4,9 +4,9 @@
 
 **[Open the deployed public Streamlit app](https://jennyfzhao-lung-nodule-detection.streamlit.app/)** — no sign-in required. The app may take a moment to start after inactivity.
 
-The public Streamlit app (`public_app.py`) replays cropped screenshots of genuine historical V1 frozen model outputs from validation study 02, shows alternate model/reference overlays, and presents both historical results and the V2.4 paired independent test. It does **not** run the model, accept uploads, collect medical data, or expose the checkpoint. The two recorded candidate views are not full CT volumes or new benchmarks. The source images are attributed in [the demonstration gallery](demo/).
+The public Streamlit app (`public_app.py`) replays cropped screenshots of genuine historical V1 frozen model outputs from validation study 02, shows alternate model/reference overlays, and presents both historical results and the V2.4 paired independent test. By default it replays results without inference. An optional authenticated [FastAPI backend](fastapi-demo.md) enables live inference on approved validation scans only. The public interface does not accept uploads, collect medical data, or expose checkpoints. The two recorded candidate views are not full CT volumes or new benchmarks. The source images are attributed in [the demonstration gallery](demo/).
 
-Deploy from [Streamlit Community Cloud](https://share.streamlit.io/) using the public repository `jennyfzhao/lung-nodule-detection-2d-25d`, branch `main`, and main file path `public_app.py`. No secrets or private-repository authorization are needed. See [official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+Deploy from [Streamlit Community Cloud](https://share.streamlit.io/) using the public repository `jennyfzhao/lung-nodule-detection-2d-25d`, branch `main`, and main file path `public_app.py`. No secrets or private-repository authorization are needed for replay mode; the optional API requires server-side connection secrets. See [official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
 To run the same public app locally:
 
