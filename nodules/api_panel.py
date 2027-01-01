@@ -62,7 +62,7 @@ def render(root):
         st.info("Live research API configuration is incomplete. Archived results remain available.")
         return
     if settings is None:
-        st.info("Live research API is not connected in this deployment. See the archived results or run the two-service demo locally.")
+        st.info("Public demo mode: live inference is available locally only. Watch the walkthrough below to see both trained models running, or explore the archived results.")
         return
     try:
         catalog = request(settings, "/v1/cases")

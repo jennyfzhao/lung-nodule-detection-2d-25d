@@ -1,4 +1,26 @@
-# Interactive research viewer demonstration
+# Interactive research viewer demonstrations
+
+## Streamlit + FastAPI — V1 and V2.4 live inference
+
+[Watch the new 52-second captioned walkthrough (MP4)](fastapi-live-demo.mp4) · [Local setup and API contract](../fastapi-demo.md) · [Public replay dashboard](https://jennyfzhao-lung-nodule-detection.streamlit.app/)
+
+These are actual local Streamlit screen captures from the authenticated FastAPI integration, made on January 1, 2027. The video is an edited, silent screenshot-based walkthrough, not a continuous screen recording or timing benchmark. The V1 view shows a completed new job; V2.4 reused a recent completed job from the same live service (the interface labels this). Both checkpoints are private and verified against the frozen artifacts.
+
+| V1 — original 2.5D | V2.4 — expanded training cohort |
+|---|---|
+| ![V1 inference controls](fastapi-v1-overview.jpg) | ![V2.4 inference controls](fastapi-v24-overview.jpg) |
+| ![V1 candidate preview](fastapi-v1-preview.jpg) | ![V2.4 candidate preview](fastapi-v24-preview.jpg) |
+| ![V1 exploratory matching](fastapi-v1-matching.jpg) | ![V2.4 exploratory matching](fastapi-v24-matching.jpg) |
+
+The approved validation scan (API alias 01, historical validation study 02) contains 109 axial slices; both models generated three candidate groups at threshold 0.10, matched three references, and had zero unmatched predictions in this **one** case. Detector scores are not clinical probabilities. The illustrative run does not change the archived independent-test results.
+
+![Frozen independent-test dashboard: V1 54.93% versus V2.4 59.15% sensitivity on the same 25 studies](fastapi-evaluation.jpg)
+
+[Model selector capture](fastapi-model-selector.jpg) · [V2.4 request capture](fastapi-v24-request.jpg)
+
+**Availability:** the online dashboard replays archived outputs and makes the video available for viewing. New inference requires the local API, private checkpoints and approved public research scans. No cloud backend has been deployed.
+
+## Historical viewer walkthrough (V1)
 
 [Watch the 34-second captioned walkthrough (MP4)](research-viewer-demo.mp4) · [Run the viewer locally](../local-viewer.md)
 

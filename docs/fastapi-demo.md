@@ -1,6 +1,6 @@
 # Streamlit + FastAPI research demonstration
 
-The interface and inference service are separate. Archived results remain available even when the API is not connected.
+The interface and inference service are separate. Archived results remain available even when the API is not connected. The currently deployed public dashboard is replay-only; live inference has been verified locally for both models. [Watch the 52-second local walkthrough](demo/fastapi-live-demo.mp4) or [view screenshots](demo/).
 
 ```mermaid
 flowchart LR

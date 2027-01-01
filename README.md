@@ -8,17 +8,30 @@ A reproducible, research-only pipeline for detecting lung nodule candidates in c
 
 [Original team report](docs/original-project/NoduleX_Report.pdf) · [Full research journey](docs/research-journey.md) · [Final test](experiments/final-holdout/) · [Reproduce the workflow](docs/reproducibility.md)
 
-## Interactive detector walkthrough
+## Try the project
 
-**[Launch the interactive public demo](https://jennyfzhao-lung-nodule-detection.streamlit.app/)** — no installation or account required.
+**[Open the public Streamlit dashboard](https://jennyfzhao-lung-nodule-detection.streamlit.app/)** — no installation or account needed. Explore real, archived CT candidate images, overlay options, grouped detector results and the validation/independent-test comparison.
 
-**Public portfolio app:** [Deployment guide](docs/public-deployment.md) · **Local live CT upload:** [Run the frozen model on a public research scan](docs/public-deployment.md#local-live-ct-upload). The public app replays real archived model outputs; optional **[Streamlit + FastAPI live research inference](docs/fastapi-demo.md)** runs approved validation studies with server-side private weights. Local live inference requires private weights and authorized public research data.
+**[Watch the 52-second Streamlit + FastAPI live-inference walkthrough (MP4)](docs/demo/fastapi-live-demo.mp4)** — actual application screen captures of both frozen V1 and V2.4 models running against an approved validation scan. The inference service runs locally, not on the public site.
 
-[Watch the 34-second demonstration (MP4)](docs/demo/research-viewer-demo.mp4) · [Screenshots and data attribution](docs/demo/) · [Run locally](docs/local-viewer.md)
+| Experience | What you can do | Access |
+|---|---|---|
+| Public Streamlit dashboard | Explore archived detections, annotations, research methods and cohort metrics; watch the live-inference walkthrough | [Open online](https://jennyfzhao-lung-nodule-detection.streamlit.app/) |
+| Local Streamlit + FastAPI | Select an approved validation scan, run V1 or V2.4 inference, inspect CT previews and lesion matching | [Local setup and API contract](docs/fastapi-demo.md); private checkpoints and authorized research data required |
+| Separate local CT upload | Analyze an authorized public de-identified LIDC-IDRI scan with optional matching XML references | [Local upload instructions](docs/public-deployment.md#local-live-ct-upload); private checkpoints required |
 
-![Actual frozen 2.5D model output with reader-consensus reference overlay](docs/demo/both.jpg)
+**The current public deployment is replay-only.** No hosted model inference or public CT uploads are enabled. The checkpoint weights, API token, and raw DICOM/XML files are not distributed.
 
-*Historical V1 replay, real validation study 02: the model candidate (amber) and reader-consensus reference box (green) on axial slice 68. The viewer allows candidate navigation and separate overlays. The source CT is public de-identified LIDC-IDRI data (CC BY 3.0; [citation and attribution](docs/demo/)). Research only, not a diagnostic tool.*
+### Actual live inference — V1 and V2.4
+
+| Original V1 | Expanded-cohort V2.4 |
+|---|---|
+| ![V1 live inference controls and candidate count](docs/demo/fastapi-v1-overview.jpg) | ![V2.4 live inference controls and candidate count](docs/demo/fastapi-v24-overview.jpg) |
+| ![V1 candidate table and exploratory reference matching](docs/demo/fastapi-v1-matching.jpg) | ![V2.4 candidate table and exploratory reference matching](docs/demo/fastapi-v24-matching.jpg) |
+
+Both frozen models generated three grouped candidates and matched all three references in the **same single illustrative validation study** (109 axial slices; threshold 0.10; zero unmatched predictions). This is a functional integration demonstration, not an independent test or a representative performance estimate. V2.4 reused a genuine recent inference result during capture.
+
+[Full CT overlay screenshots and data attribution](docs/demo/) · [Historical 34-second viewer walkthrough](docs/demo/research-viewer-demo.mp4)
 
 ## Research question
 

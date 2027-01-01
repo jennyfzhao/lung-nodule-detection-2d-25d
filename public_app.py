@@ -9,10 +9,14 @@ DEMO = ROOT/"docs/demo"
 st.set_page_config(page_title="2D / 2.5D Lung Nodule Research", layout="wide")
 st.title("CT lung nodule detection")
 st.caption("Jenny Zhao · Biomedical ML research · 2D versus adjacent-slice 2.5D YOLOv8n")
-st.warning("Research prototype only — not a diagnostic or clinical tool. Archived outputs are always available; the optional research API runs only approved validation studies. No personal CT uploads.")
+st.warning("Research prototype only — not a diagnostic or clinical tool. Archived outputs are always available. Live model inference requires the local FastAPI service and approved validation studies. No personal CT uploads.")
 explore, live, results, methods = st.tabs(["Explore detector results", "Live research inference", "Validation & independent test", "Methods & reproduce"])
 with live:
     render(ROOT)
+    with st.expander("Watch the local Streamlit + FastAPI inference walkthrough", expanded=False):
+        st.caption("Actual local V1 and V2.4 inference screen captures; not a continuous screen recording. The public dashboard does not run inference.")
+        st.video(str(DEMO/"fastapi-live-demo.mp4"))
+        st.link_button("Local setup and API documentation", "https://github.com/jennyfzhao/lung-nodule-detection-2d-25d/blob/main/docs/fastapi-demo.md")
 with explore:
     st.subheader("Historical V1 model output · validation study 02")
     a,b,c = st.columns(3)
@@ -77,7 +81,7 @@ with methods:
     st.markdown("V1: 49 public LIDC-IDRI subjects → patient-level split (33 train / 8 validation / 8 test) → compare 2D and 2.5D models → freeze model and threshold → independent test.")
     st.markdown("V2.4: 120 additional acquisitions → 98 eligible → 91 train / 23 validation / 25 new test (original test excluded). Both checkpoints evaluated on the same new test after validation selection.")
     st.image(str(ROOT/"docs/figures/context-input.svg"))
-    st.markdown("**Live detector:** The separate local application accepts authorized public research CT series and optional matching XML annotations. It runs the private frozen checkpoint and keeps files on the local machine. The optional FastAPI service runs approved research scans using server-side private checkpoints. The public app has no CT upload or checkpoint.")
+    st.markdown("**Live detector:** The separate local application accepts authorized public research CT series and optional matching XML annotations. It runs the private frozen checkpoint and keeps files on the local machine. The local FastAPI service runs approved research scans using private checkpoints. The current public app replays archived outputs and provides demonstration videos; it has no hosted inference, CT upload or checkpoint.")
     st.link_button("GitHub repository", "https://github.com/jennyfzhao/lung-nodule-detection-2d-25d")
     st.link_button("Local upload instructions", "https://github.com/jennyfzhao/lung-nodule-detection-2d-25d/blob/main/docs/public-deployment.md")
     st.markdown("Data: Armato III et al. (2015), *Data From LIDC-IDRI*, [TCIA](https://doi.org/10.7937/K9/TCIA.2015.LO9QL9SX), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Rendered images include project overlays and are cropped screenshots. Full attribution in the [demonstration gallery](https://github.com/jennyfzhao/lung-nodule-detection-2d-25d/tree/main/docs/demo).")

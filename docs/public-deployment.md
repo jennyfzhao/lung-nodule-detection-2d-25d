@@ -4,7 +4,7 @@
 
 **[Open the deployed public Streamlit app](https://jennyfzhao-lung-nodule-detection.streamlit.app/)** — no sign-in required. The app may take a moment to start after inactivity.
 
-The public Streamlit app (`public_app.py`) replays cropped screenshots of genuine historical V1 frozen model outputs from validation study 02, shows alternate model/reference overlays, and presents both historical results and the V2.4 paired independent test. By default it replays results without inference. An optional authenticated [FastAPI backend](fastapi-demo.md) enables live inference on approved validation scans only. The public interface does not accept uploads, collect medical data, or expose checkpoints. The two recorded candidate views are not full CT volumes or new benchmarks. The source images are attributed in [the demonstration gallery](demo/).
+The public Streamlit app (`public_app.py`) replays cropped screenshots of genuine historical V1 frozen model outputs from validation study 02, shows alternate model/reference overlays, and presents both historical results and the V2.4 paired independent test. The currently deployed public app replays results without inference. Its Live research inference tab offers a [52-second walkthrough](demo/fastapi-live-demo.mp4) of the local authenticated FastAPI service. No cloud backend is connected. The separate [local FastAPI setup](fastapi-demo.md) enables live inference on approved validation scans only. The public interface does not accept uploads, collect medical data, or expose checkpoints. The two recorded candidate views are not full CT volumes or new benchmarks. The source images are attributed in [the demonstration gallery](demo/).
 
 Deploy from [Streamlit Community Cloud](https://share.streamlit.io/) using the public repository `jennyfzhao/lung-nodule-detection-2d-25d`, branch `main`, and main file path `public_app.py`. No secrets or private-repository authorization are needed for replay mode; the optional API requires server-side connection secrets. See [official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
@@ -14,6 +14,10 @@ To run the same public app locally:
 pip install -r requirements.txt
 python -m streamlit run public_app.py --server.address 127.0.0.1
 ```
+
+## Local Streamlit + FastAPI (approved validation studies)
+
+[Follow the two-service local setup](fastapi-demo.md). This app runs the frozen V1 and V2.4 checkpoints against a server-controlled allowlist of approved validation cases; the public dashboard does not have access to the backend.
 
 ## Local live CT upload
 
